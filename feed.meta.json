@@ -21,21 +21,22 @@
     "minipuffer/gkd_subscription",
     "mrlctate/gkd-mrlc",
     "nisconder/nisconder-gkd-subscription",
+    "reev3sx/gkd-personal-subscription",
     "topaltman/gkd-subscription",
     "volcanosahrimp/gkd-rule",
+    "wapython/gkd_rule_private",
     "xiake910/gdk-rules",
-    "yanmuq/muqi_gkd",
     "yxgooo/sample-app"
   ],
   "subscriptionId": 1543700535,
-  "version": 1,
-  "contentHash": "c72ff4deba0cf710112e14face238bcb18696bf35b655b57f943723297016c99",
-  "generatedAt": "2026-12-16T14:53:48.645Z",
+  "version": 2,
+  "contentHash": "2d1614c772b797fd428662cf1be8d6c333ce2a9701d1e84727462a7517831d4b",
+  "generatedAt": "2026-12-16T22:39:21.258Z",
   "stats": {
     "appCount": 1130,
-    "globalGroupCount": 12,
-    "ruleCount": 25291,
+    "globalGroupCount": 14,
+    "ruleCount": 25542,
     "customRuleCount": 0,
-    "upstreamCount": 18
+    "upstreamCount": 19
   }
 }
