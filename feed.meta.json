@@ -30,13 +30,13 @@
     "zlk1216/gkd-subscription"
   ],
   "subscriptionId": 1543700535,
-  "version": 3,
-  "contentHash": "295267f9f112d9d7cc6268b2ab07fc933564eafc6ac91c923b7772d5a3f6d23a",
-  "generatedAt": "2026-12-17T09:49:53.680Z",
+  "version": 4,
+  "contentHash": "5a247ad72353a5a83f9f6bca2aa0e644dae34d367db17629fb4125d353b6fbb5",
+  "generatedAt": "2026-12-17T19:45:46.580Z",
   "stats": {
     "appCount": 1177,
     "globalGroupCount": 20,
-    "ruleCount": 26781,
+    "ruleCount": 26782,
     "customRuleCount": 0,
     "upstreamCount": 20
   }

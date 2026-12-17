@@ -1,7 +1,7 @@
 {
   "id": 1543700535,
   "name": "My Personal GKD Feed",
-  "version": 3,
+  "version": 4,
   "updateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "categories": [
@@ -138887,6 +138887,29 @@
               "key": 0,
               "matches": [
                 "@[text=\"以后再说\"] + [text=\"立即更新\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1825315696,
+          "name": "更新提示-补充·言木七｜持续-更新提示-天气 [reev3sx/gkd-personal-su…]",
+          "enable": true,
+          "desc": "天气提示发现新版本时点击[以后再说]",
+          "fastQuery": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.huawei.appmarket.service.thirdupdate.ThirdUpdateActivity"
+          ],
+          "actionMaximum": 1,
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[vid=\"name_textview\"][text=\"天气\"]",
+                "[id=\"android:id/alertTitle\"][text=\"发现新版本\"]",
+                "[id=\"android:id/button2\"][text=\"以后再说\"][clickable=true][visibleToUser=true]"
               ]
             }
           ]
