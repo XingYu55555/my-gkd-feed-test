@@ -1,7 +1,7 @@
 {
   "id": 1543700535,
   "name": "My Personal GKD Feed",
-  "version": 5,
+  "version": 6,
   "updateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "categories": [
@@ -34185,7 +34185,6 @@
           "activityIds": [
             "cn.kuwo.player.activities.MainActivity"
           ],
-          "matchDelay": 200,
           "resetMatch": "activity",
           "forcedTime": 60000,
           "rules": [
@@ -34234,7 +34233,6 @@
           "activityIds": [
             "cn.kuwo.player.activities.MainActivity"
           ],
-          "matchDelay": 200,
           "resetMatch": "activity",
           "forcedTime": 60000,
           "rules": [
@@ -34275,7 +34273,6 @@
           "activityIds": [
             "cn.kuwo.player.activities.MainActivity"
           ],
-          "matchDelay": 200,
           "resetMatch": "activity",
           "forcedTime": 60000,
           "rules": [
@@ -34782,7 +34779,6 @@
           "activityIds": [
             "cn.kuwo.player.activities.EntryActivity"
           ],
-          "actionMaximum": 1,
           "matchTime": 10000,
           "resetMatch": "app",
           "forcedTime": 60000,
@@ -34805,13 +34801,14 @@
           "activityIds": [
             "cn.kuwo.player.activities.MainActivity"
           ],
+          "matchTime": 10000,
           "resetMatch": "activity",
           "forcedTime": 60000,
           "rules": [
             {
               "key": 0,
               "anyMatches": [
-                "@TextView[index=parent.childCount.minus(1)] < View < View <n View < WebView < WebView < [vid=\"webView\"]",
+                "@TextView < View < View - TextView < View < WebView < WebView < [vid=\"webView\"]",
                 "@ImageView[vid=\"iv_business_personal_dia_close\"][clickable=true] <n LinearLayout < RelativeLayout < [id=\"android:id/content\"]"
               ]
             }
@@ -56200,6 +56197,7 @@
               "matches": [
                 "TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
+              "action": "back",
               "actionDelay": 5000
             },
             {
@@ -56208,6 +56206,15 @@
               "matches": [
                 "@[text~=\".*广告\"] -n [text=\"恭喜获得奖励\"] < RelativeLayout < LinearLayout < [id=\"android:id/content\"]"
               ]
+            },
+            {
+              "key": 3,
+              "name": "二级广告页< ×-点击允许打开微信",
+              "matches": [
+                "[text=\"点击允许打开微信\"] < WebView < WebView < FrameLayout <n FrameLayout < [id=\"android:id/content\"]",
+                "TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id=\"android:id/content\"]"
+              ],
+              "action": "back"
             }
           ]
         },
@@ -118876,7 +118883,7 @@
       "groups": [
         {
           "key": 1896626672,
-          "name": "其他-通用-返回 [664873568/gkd-subscript…]",
+          "name": "弹窗广告-通用-返回 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
           "activityIds": [
@@ -118901,6 +118908,17 @@
                 "[text=\"已发放\"] - [text=\"抽奖机会\"] < View <n @View[clickable=true] < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "@[desc=\"关闭\"][clickable=true] <n RelativeLayout < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id=\"android:id/content\"]"
               ]
+            },
+            {
+              "key": 2,
+              "name": "半屏弹窗-×-去切换",
+              "matches": [
+                "@TextView - TextView - [text^=\"kjibrtc1\"] < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+              ],
+              "position": {
+                "left": "width * 0.868",
+                "top": "height * 0.455"
+              }
             }
           ]
         },
@@ -119097,7 +119115,8 @@
               "excludeMatches": [
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
-                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]"
+                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             },
             {
@@ -119109,7 +119128,8 @@
               "excludeMatches": [
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
-                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]"
+                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             }
           ]
@@ -119136,7 +119156,8 @@
               "excludeMatches": [
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
-                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]"
+                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             },
             {
@@ -119150,6 +119171,7 @@
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "Image[width=height][index=parent.childCount.minus(1)] < @View <n View < View +n [getChild(0).text=\"original\"] <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "Image[width=height][index=parent.childCount.minus(1)] < @View <n View < View +n [getChild(0).text=\"original\"] <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
@@ -119164,7 +119186,8 @@
               "excludeMatches": [
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
-                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]"
+                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             }
           ]
@@ -119186,7 +119209,7 @@
               "name": "去完成",
               "anyMatches": [
                 "@[text=\"去完成\"] -2 [text=\"任务完成得现金奖励\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "TextView - @[text~=\".*元\"] <n View <n View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "TextView - @[text~=\"0..*元\"] <n View <n View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
                 "@[text=\"签到\"] <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
@@ -119326,7 +119349,7 @@
               "name": "升级",
               "anyMatches": [
                 "TextView - TextView < @View - TextView < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "[text~=\"[0-9]{3,}\"] -n [text=\"升级\"] <n Image < View < View <n @View <n View -n [getChild(0).id=\"lottie\"] <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "[text~=\"[0-9]{3,}\"] -n [text=\"升级\"] <n Image < View < View <n @View <n View -n [getChild(0).id=\" <n\"] <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
                 "@TextView[index=parent.childCount.minus(1)] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
@@ -119479,6 +119502,7 @@
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@View[childCount=1] -n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[text=\"关闭\"][clickable=true] <n View <n View < Dialog < View <n WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextView[index=parent.childCount.minus(1)] <n View < View <n View < [name$=\"Dialog\"] < View <n WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
@@ -119589,8 +119613,7 @@
               "name": "去完成",
               "anyMatches": [
                 "@[text=\"去完成\"] -n [text=\"炼金次数\"] <n View < View < View <n View <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@[text=\"去完成\"] -n [text~=\"\\\\+[2-9][0-9]\"] -n [getChild(0).text!~=\"玩.*|去玩.*\"] < View <n View <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@[text=\"去完成\"] -n [text~=\"\\\\+[2-9][0-9]\"] -n [getChild(0).text!~=\"玩.*|去玩.*\"] < View < View < View <n View <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"去完成\"] -n [text~=\"\\\\+[2-9][0-9]\"] <n View <n View <n View <n View -n [getChild(0).text=\"original\"] < View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
                 "[text=\"今天\"] - @View < View <n View < View <n View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
@@ -119604,7 +119627,7 @@
                 "@[text=\"一键收取\"] <n View < View <n View < View <n View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
-                "[text=\"去完成\"] -n [text~=\"\\\\+[2-9][0-9]\"] -n [getChild(0).text!~=\"玩.*|去玩.*\"] < @View <n View -n [getChild(0).id=\"lottie\"] <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"去完成\"] -n [text~=\"\\\\+[2-9][0-9]\"] <n View <n View <n View <n View -n [getChild(0).text=\"original\"] < View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             }
           ]
@@ -119666,8 +119689,8 @@
                 "@Image[width=height][index=parent.childCount.minus(1)] <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextView[index=parent.childCount.minus(1)] < View < View < View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextView[index=parent.childCount.minus(1)] < View - [getChild(0).getChild(0).id=\"J_tiny_canvas\"] < View < View < View < View <n WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@Image[text=\"\"][index=parent.childCount.minus(1)] < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@Image[text=\"\"][index=parent.childCount.minus(1)] < View < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@Image[desc=null][index=parent.childCount.minus(1)] < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@Image[desc=null][index=parent.childCount.minus(1)] < View < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "position": {
                 "left": "width * 0.5",
@@ -119702,8 +119725,8 @@
               "key": 1,
               "name": "开心收下|直接收下|收下好运-×",
               "anyMatches": [
-                "@Image[text=\"\"][index=parent.childCount.minus(1)] < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@Image[text=\"\"][index=parent.childCount.minus(1)] < View < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@Image[desc=null][index=parent.childCount.minus(1)] < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@Image[desc=null][index=parent.childCount.minus(1)] < View < View < View < View < View < View < View -n TextView - View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "position": {
                 "left": "width * 0.5",
@@ -119958,7 +119981,8 @@
               "excludeMatches": [
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
-                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]"
+                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             },
             {
@@ -120078,8 +120102,8 @@
               "key": 1,
               "name": "开心收下|立即使用-×",
               "anyMatches": [
-                "@Image[text=\"\"][index=parent.childCount.minus(1)] < View < View < View < View < View < View -n TextView - View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@Image[text=\"\"][index=parent.childCount.minus(1)] < View < View < View < View < View < View < View -n TextView - View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@Image[desc=null][index=parent.childCount.minus(1)] < View < View < View < View < View < View -n TextView - View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@Image[desc=null][index=parent.childCount.minus(1)] < View < View < View < View < View < View < View -n TextView - View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "position": {
                 "left": "width * 0.5",
@@ -120109,9 +120133,10 @@
                 "@View - ViewGroup < ViewGroup -n View < ViewGroup - View < ViewGroup <n ViewGroup - RecyclerView < FrameLayout <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup - RecyclerView < FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "excludeMatches": [
-                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextureView < FrameLayout < FrameLayout < FrameLayout < ViewGroup < ViewGroup <n ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]",
                 "@View[index=parent.childCount.minus(1)] < ViewGroup[index=2] - ViewGroup - View < ViewGroup - ViewGroup - View < ViewGroup - FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
@@ -120125,9 +120150,10 @@
                 "View < ViewGroup[index=parent.childCount.minus(1)] - @View < ViewGroup - View - ViewGroup < ViewGroup - FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "excludeMatches": [
-                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@View[index=parent.childCount.minus(1)] < ViewGroup[index=2] - ViewGroup - View < ViewGroup - ViewGroup - View < ViewGroup - FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "position": {
@@ -120143,9 +120169,10 @@
                 "View < ViewGroup[index=parent.childCount.minus(1)] -n @View < ViewGroup - View - ViewGroup < ViewGroup - FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "excludeMatches": [
-                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@View[index=parent.childCount.minus(1)] < ViewGroup[index=2] - ViewGroup - View < ViewGroup - ViewGroup - View < ViewGroup - FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "position": {
@@ -120184,8 +120211,8 @@
               "key": 0,
               "name": "去完成",
               "anyMatches": [
-                "@[text=\"去完成\"][clickable=true] -3 Image[text!~=\"手机充值优惠攻略\"] <n View -n [text=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "@[text=\"去完成\"][clickable=true] -3 Image[text!~=\"手机充值优惠攻略\"] <n View <n View -n [text=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"去完成\"][clickable=true] -3 Image[text!~=\"手机充值优惠攻略\"] <n View -n [text=\"叠叠乐赢红包\" || desc=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@[text=\"去完成\"][clickable=true] -3 Image[text!~=\"手机充值优惠攻略\"] <n View <n View -n [text=\"叠叠乐赢红包\" || desc=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "actionDelay": 2000
             },
@@ -120193,10 +120220,10 @@
               "key": 1,
               "name": "抽红包",
               "matches": [
-                "@[text=\"抽红包\"] <n View <n View < View - [text=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"抽红包\"] <n View <n View < View - [text=\"叠叠乐赢红包\" || desc=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
-                "@[text=\"去完成\"][clickable=true] -3 Image[text!~=\"手机充值优惠攻略\"] <n View -n [text=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"去完成\"][clickable=true] -3 Image[text!~=\"手机充值优惠攻略\"] <n View -n [text=\"叠叠乐赢红包\" || desc=\"叠叠乐赢红包\"] < View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             },
             {
@@ -120466,6 +120493,7 @@
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
+          "actionDelay": 2000,
           "matchDelay": 1000,
           "resetMatch": "activity",
           "forcedTime": 60000,
@@ -120477,9 +120505,10 @@
                 "TextView[width=height] < @View[clickable=true] <n View <n View < View <n WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
-                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[text=\"立即领取\"] <n View < View <n View < View <n WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             },
@@ -120490,9 +120519,10 @@
                 "@[text=\"立即领取\"] <n View < View <n View < View <n WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
-                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
                 "@[name$=\"View\"] < View <n WebView < WebView <n [desc*=\"180020570000041693\"] < FrameLayout <n [id=\"android:id/content\"]",
-                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]"
+                "View <n @View < View < View < WebView < WebView <n [desc*=\"180020570000060569\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "TextView < View <n View < View < View < [text=\"通用任务悬浮球\"] < WebView <n [desc*=\"180020570000030870\"] < FrameLayout <n [id=\"android:id/content\"]",
+                "@[text~=\"浏览.*秒\"] <n View <n View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             }
           ]
@@ -120725,6 +120755,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "点击下方广告，并浏览*秒-去完成",
               "matches": [
                 "@[text~=\"点击下方广告，并浏览.*秒\"] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@LinearLayout[clickable=true] < RelativeLayout < FrameLayout < FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
@@ -120828,9 +120859,10 @@
           "rules": [
             {
               "key": 0,
+              "name": "点我领奖励",
               "anyMatches": [
                 "@[text=\"点我领奖励\"] < View[clickable=true] <n View <n View <n [id=\"feeds-area\"] <n [id=\"feeds\"] < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
-                "[text=\"点我领奖励\"] < View < @View[clickable=true] <n View <n [id=\"feeds\"] < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"点我领奖励\"] < View < View[clickable=true] <n View <n [id=\"feeds\"] < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
                 "[text~=\"下滑寻找可获得更多.*\"] < View <n @[id=\"feeds\"] < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
@@ -120839,6 +120871,7 @@
             },
             {
               "key": 1,
+              "name": "滑动浏览商品，寻找*",
               "matches": [
                 "[text~=\"滑动浏览商品，寻找.*\"] < View <n @[id=\"feeds\"] < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
@@ -120857,6 +120890,7 @@
             },
             {
               "key": 2,
+              "name": "广告二级页",
               "anyMatches": [
                 "@[desc=\"返回\"][clickable=true] < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id=\"android:id/content\"]",
                 "@[desc=\"关闭\"][clickable=true] <n RelativeLayout < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id=\"android:id/content\"]"
@@ -120874,6 +120908,7 @@
             },
             {
               "key": 3,
+              "name": "下滑寻找可获得更多*-返回",
               "matches": [
                 "[text~=\"下滑寻找可获得更多.*\"] < View <n @[id=\"feeds\"] < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
@@ -120882,13 +120917,15 @@
             },
             {
               "key": 4,
+              "name": "首页-返回",
               "matches": [
-                "ImageView < [desc=\"首页\"] < FrameLayout < [id=\"android:id/tabs\"] <n FrameLayout <n [id=\"android:id/tabhost\"] < FrameLayout < FrameLayout < @[vid=\"launcher_holder\"]"
+                "ImageView < [desc=\"首页\"] < FrameLayout < TabWidget <n FrameLayout <n TabHost < FrameLayout < FrameLayout < @[vid=\"launcher_holder\"]"
               ],
               "action": "back",
               "preKeys": [
                 2,
-                3
+                3,
+                4
               ]
             }
           ]
@@ -120903,8 +120940,9 @@
           "rules": [
             {
               "key": 0,
+              "name": "浏览得奖励-现金现身",
               "matches": [
-                "[text=\"现金现身\"] < @View[clickable=true] <n View < View < View < View <n View <n View < View < View < View <n View <n View <n View < View <n View < View < [text=\"浏览得奖励\"] < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"现金现身\"] < View[clickable=true] <n View < View < View < View <n View <n View < View < View < View <n View <n View <n View < View <n View < View < [text=\"浏览得奖励\"] < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "activityIds": [
                 "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity",
@@ -120913,8 +120951,9 @@
             },
             {
               "key": 1,
+              "name": "浏览得奖励-得奖励",
               "matches": [
-                "[text=\"得奖励\"] <n View - @[id=\"goodsRewards\"][clickable=true] <n View < View <n View < View < [text=\"浏览得奖励\"] < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+                "@[text=\"得奖励\"] <n View - [id=\"goodsRewards\"][clickable=true] <n View < View <n View < View < [text=\"浏览得奖励\"] < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "swipeArg": {
                 "start": {
@@ -120935,6 +120974,7 @@
             },
             {
               "key": 2,
+              "name": "广告二级页",
               "anyMatches": [
                 "@[desc=\"返回\"][clickable=true] < [id$=\"h5_tf_nav_ly\"]",
                 "@[desc=\"返回\"][clickable=true] < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id=\"android:id/content\"]",
@@ -120959,6 +120999,7 @@
             },
             {
               "key": 3,
+              "name": "浏览得奖励-完成",
               "matches": [
                 "[text=\"完成\"] <n View - @[id=\"goodsRewards\"][clickable=true] <n View < View <n View < View < [text=\"浏览得奖励\"] < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
@@ -120971,8 +121012,9 @@
             },
             {
               "key": 4,
+              "name": "首页-返回",
               "matches": [
-                "@[vid=\"launcher_holder\"] >n TabWidget[id=\"android:id/tabs\"] > FrameLayout[clickable=true] > [desc=\"首页\"]"
+                "ImageView < [desc=\"首页\"] < FrameLayout < TabWidget <n FrameLayout <n TabHost < FrameLayout < FrameLayout < @[vid=\"launcher_holder\"]"
               ],
               "action": "back",
               "activityIds": [
@@ -120980,7 +121022,8 @@
               ],
               "preKeys": [
                 2,
-                3
+                3,
+                4
               ]
             }
           ]
@@ -120999,6 +121042,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "一键收下",
               "anyMatches": [
                 "@[text=\"一键收下\"] <n [id=\"index_wrapper\"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[text=\"一键收下\"] <n [id=\"index_wrapper\"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
@@ -121011,9 +121055,6 @@
           "name": "弹窗广告-飞猪旅行-去支付宝领福利 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
-          "activityIds": [
-            "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
-          ],
           "matchDelay": 1000,
           "resetMatch": "activity",
           "forcedTime": 60000,
@@ -121024,13 +121065,23 @@
               "matches": [
                 "@[text~=\"去浏览|去领取|继续去浏览|确定\"][clickable=true] < LinearLayout <n LinearLayout < [id=\"android:id/content\"]"
               ],
+              "activityIds": [
+                "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
+              ],
               "actionDelay": 2000
             },
             {
               "key": 1,
               "name": "弹窗-×",
-              "matches": [
-                "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+              "anyMatches": [
+                "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+              ],
+              "excludeMatches": [
+                "@[text=\"任务已完成\"][clickable=true] < FrameLayout < LinearLayout < LinearLayout < LinearLayout < RelativeLayout < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout < [id=\"android:id/content\"]"
+              ],
+              "activityIds": [
+                "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
               ],
               "actionDelay": 1000
             },
@@ -121042,8 +121093,13 @@
                 "@TextView - [id$=\"One-coupons-boom-container\"] < View <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
+                "@[text=\"任务已完成\"][clickable=true] < FrameLayout < LinearLayout < LinearLayout < LinearLayout < RelativeLayout < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout < [id=\"android:id/content\"]",
                 "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[text=\"正在跳转详情页...\"] -n [text=\"恭喜你, 获得优惠\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+              ],
+              "activityIds": [
+                "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
               ],
               "actionDelay": 2000
             },
@@ -121057,10 +121113,15 @@
                 "@[text=\"领取\"] <n View < View < [id$=\"One-coupons-boom-container\"] < View <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
+                "@[text=\"任务已完成\"][clickable=true] < FrameLayout < LinearLayout < LinearLayout < LinearLayout < RelativeLayout < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout < [id=\"android:id/content\"]",
                 "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+                "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[text=\"正在跳转详情页...\"] -n [text=\"恭喜你, 获得优惠\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextView - [id$=\"One-coupons-boom-container\"] < View <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextView - [id$=\"One-coupons-boom-container\"] < View <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
+              ],
+              "activityIds": [
+                "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
               ],
               "actionDelay": 2000
             },
@@ -121071,12 +121132,42 @@
                 "[text=\"更多精选商品推荐\"] - @TextView <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
               "excludeMatches": [
+                "@[text=\"任务已完成\"][clickable=true] < FrameLayout < LinearLayout < LinearLayout < LinearLayout < RelativeLayout < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout < [id=\"android:id/content\"]",
                 "@TextView - [id=\"J_red_dlg_wrap\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[text=\"正在跳转详情页...\"] -n [text=\"恭喜你, 获得优惠\"] <n View < View <n View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[id$=\"One-coupons-boom-container\"] < View <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@[id$=\"One-coupons-boom-container\"] < View <n View < [id=\"J_u_root\"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ],
+              "activityIds": [
+                "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
+              ],
               "actionDelay": 2000
+            },
+            {
+              "key": 5,
+              "name": "关闭-⊙",
+              "matches": [
+                "@[text=\"任务已完成\"][clickable=true] < FrameLayout < LinearLayout < LinearLayout < LinearLayout < RelativeLayout < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout < [id=\"android:id/content\"]",
+                "@[desc=\"关闭\"][clickable=true] <n RelativeLayout < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id=\"android:id/content\"]"
+              ],
+              "activityIds": [
+                "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
+              ]
+            },
+            {
+              "key": 6,
+              "name": "首页-返回",
+              "matches": [
+                "ImageView < [desc=\"首页\"] < FrameLayout < TabWidget <n FrameLayout <n TabHost < FrameLayout < FrameLayout < @[vid=\"launcher_holder\"]"
+              ],
+              "action": "back",
+              "activityIds": [
+                "com.eg.android.AlipayGphone.AlipayLogin"
+              ],
+              "preKeys": [
+                5,
+                6
+              ]
             }
           ]
         },
@@ -121289,6 +121380,26 @@
           ]
         },
         {
+          "key": 400917384,
+          "name": "其他-抱歉，您暂时不能参加该活动-我知道了 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
+          ],
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "@[text=\"我知道了\"][clickable=true] < LinearLayout - LinearLayout > LinearLayout > [text=\"抱歉，您暂时不能参加该活动\"] < LinearLayout < LinearLayout < LinearLayout < [id=\"android:id/content\"]"
+              ]
+            }
+          ]
+        },
+        {
           "key": 1705140958,
           "name": "弹窗广告-× [664873568/gkd-subscript…]",
           "enable": true,
@@ -121302,7 +121413,8 @@
           "rules": [
             {
               "key": 0,
-              "matches": [
+              "anyMatches": [
+                "@Image[width=height][index=parent.childCount.minus(1)] < View - [text=\"去收钱\"] <n View <n View <n View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
                 "@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] - View[clickable=true] < View < View < View <n View < View < WebView < WebView <n FrameLayout <n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
               ]
             }
@@ -168083,12 +168195,14 @@
           "rules": [
             {
               "key": 0,
+              "name": "兑换",
               "matches": [
                 "[text=\"汪贝日每天10点抢\"] +2 @[text=\"兑换\"][clickable=true]"
               ]
             },
             {
               "key": 1,
+              "name": "确认",
               "matches": [
                 "[text=\"是否确认兑换\"] +n [text=\"取消\"] + @[text=\"确认\"][clickable=true]"
               ],
@@ -168100,7 +168214,7 @@
         },
         {
           "key": 2145917499,
-          "name": "功能类-每日签到-签到得卡 [664873568/gkd-subscript…]",
+          "name": "弹窗广告-每日签到-签到得卡|奖 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
           "activityIds": [
@@ -168113,15 +168227,24 @@
           "rules": [
             {
               "key": 0,
+              "name": "签到得卡|奖",
               "anyMatches": [
-                "@[text=\"签到得卡\"][clickable=true] <n [id=\"follow-signin-business-floor\"] < View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] <n [id^=\"bab_aid\"] < WebView < *",
-                "@[text=\"签到得卡\"][clickable=true] <n View < [id=\"follow-signin-business-floor\"] < View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] <n [id^=\"bab_aid\"] < WebView < *"
+                "@[text~=\"签到得(卡|奖)\"][clickable=true] <n [id=\"follow-signin-business-floor\"] < View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] <n [id^=\"bab_aid\"] < WebView < *",
+                "@[text~=\"签到得(卡|奖)\"][clickable=true] <n View < [id=\"follow-signin-business-floor\"] < View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] <n [id^=\"bab_aid\"] < WebView < *"
               ]
             },
             {
               "key": 1,
+              "name": "半屏弹窗-×",
               "matches": [
                 "@[name*=\"Image\"][clickable=true] - [getChild(0).text=\"奖励\"] <n View < View < View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "来每日签到-我知道了",
+              "matches": [
+                "@[name*=\"Image\"][clickable=true] < View - [text=\"赚汪贝\"] <n View < View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
               ]
             }
           ]
@@ -168140,26 +168263,19 @@
           "rules": [
             {
               "key": 0,
+              "name": "立即抢",
               "matches": [
                 "@[text=\"立即抢\"][clickable=true] -n [text=\"0.1\"] <n View <n View <n [id=\"welfare-flash-sale\"] <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] <n [id^=\"bab_aid\"] < WebView < *"
               ]
             },
             {
               "key": 1,
+              "name": "立即兑换",
               "matches": [
                 "@[text=\"立即兑换\"] < View < View <n View < View < View < View < View < [id=\"hello\"] < [id=\"m_common_content\"] < WebView < *"
               ],
               "preKeys": [
                 0
-              ]
-            },
-            {
-              "key": 2,
-              "matches": [
-                "@[text=\"立即兑换\"] < View < View <n View < View < View < View < View < [id=\"hello\"] < [id=\"m_common_content\"] < WebView < *"
-              ],
-              "preKeys": [
-                1
               ]
             }
           ]
@@ -168178,6 +168294,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "领券抢购",
               "anyMatches": [
                 "@[text=\"领券抢购\"] < View -n [text=\"趣尝鲜五谷鲜鸡蛋15枚\"] < View <n View <n View < View <n View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *",
                 "[text=\"4.90\"] <n View <n View + @[text=\"领券抢购\"] <n View <n View < View <n View <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *",
@@ -168202,6 +168319,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "签到有奖",
               "matches": [
                 "[text=\"黑色星期五\"] >n [id=\"blackFiveSignInFloor\"] > @[text^=\"签到有奖\"][clickable=true]"
               ]
@@ -168222,7 +168340,82 @@
           ]
         },
         {
-          "key": 1656922836,
+          "key": 154722415,
+          "name": "弹窗广告-京东省钱卡-去访问 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.jingdong.app.mall.WebActivity"
+          ],
+          "matchDelay": 1000,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "去访问",
+              "matches": [
+                "@[text=\"去访问\"][clickable=true] <n View -n [text=\"做任务得奖励\"] < View < View <n View < View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
+              ],
+              "excludeMatches": [
+                "@[text=\"签到\"][clickable=true] <n View <n View <n View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *",
+                "@TextView[clickable=true] - [getChild(0).text=\"领取成功，恭喜获得\"] < View < View <n View < [text=\"京东省钱卡\"] < *",
+                "@[text=\"领取奖励\"][clickable=true] <n View -n [text=\"做任务得奖励\"] < View < View <n View < View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *",
+                "@Image[clickable=true] -n [text=\"奖励已领取\"] < View < View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "领取奖励",
+              "matches": [
+                "@[text=\"领取奖励\"][clickable=true] <n View -n [text=\"做任务得奖励\"] < View < View <n View < View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "弹窗-×",
+              "matches": [
+                "@Image[clickable=true] -n [text=\"奖励已领取\"] < View < View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
+              ],
+              "preKeys": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": 86702463,
+          "name": "弹窗广告-京东省钱卡-签到 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.jingdong.app.mall.WebActivity"
+          ],
+          "matchDelay": 1000,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "签到",
+              "matches": [
+                "@[text=\"签到\"][clickable=true] <n View <n View <n View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "弹窗-×",
+              "matches": [
+                "@TextView[clickable=true] - [getChild(0).text=\"领取成功，恭喜获得\"] < View < View <n View < [text=\"京东省钱卡\"] < *"
+              ],
+              "preKeys": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": 215819003,
           "name": "其他-会员权益兑换 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
@@ -168235,6 +168428,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "积分+兑换",
               "matches": [
                 "@[text=\"1积分+￥0.1兑换\"][clickable=true] <n View < View <n View <n [id^=\"bab_aid\"] < WebView < *"
               ]
@@ -168242,7 +168436,7 @@
           ]
         },
         {
-          "key": 469330644,
+          "key": 923600379,
           "name": "弹窗广告-会员权益兑换-弹窗-× [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
@@ -168256,6 +168450,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "弹窗-×",
               "matches": [
                 "Image[text=\"关闭\"] < @View[clickable=true] <n View < View <n View <n [id^=\"bab_aid\"] < WebView < *"
               ]
@@ -168263,13 +168458,14 @@
           ]
         },
         {
-          "key": 374056017,
-          "name": "功能类-天天签到抽奖-逛一逛 [664873568/gkd-subscript…]",
+          "key": 1707976421,
+          "name": "弹窗广告-天天签到抽奖-逛一逛 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
           "activityIds": [
             "com.jd.lib.babel.view.activity.BabelActivity",
-            "com.jd.lib.ttt.page.TTTMultiPageActivity"
+            "com.jd.lib.ttt.page.TTTMultiPageActivity",
+            "com.jingdong.app.mall.MainFrameActivity"
           ],
           "matchDelay": 1000,
           "resetMatch": "activity",
@@ -168277,15 +168473,70 @@
           "rules": [
             {
               "key": 0,
+              "name": "弹窗-×",
               "matches": [
-                "View[clickable=true] +n [text!~=\"分享得红包最高8.8\"] +n @View[clickable=true] > [text=\"逛一逛\"]"
+                "[desc=\"关闭\"] < @FrameLayout[clickable=true] < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout -n LinearLayout > [id=\"android:id/content\"]"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "逛一逛",
+              "anyMatches": [
+                "@[text=\"逛一逛\"] <n View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *",
+                "@[text=\"逛一逛\"] < View[clickable=true] <n View < View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
+              ],
+              "excludeMatches": [
+                "@[text=\"点击领奖\"] <n View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *",
+                "@[text=\"点击领奖\"] < View[clickable=true] <n View < View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "点击领奖",
+              "anyMatches": [
+                "@[text=\"点击领奖\"] <n View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *",
+                "@[text=\"点击领奖\"] < View[clickable=true] <n View < View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
               ]
             }
           ]
         },
         {
-          "key": 1707976421,
-          "name": "其他-天天刮京豆-去浏览 [664873568/gkd-subscript…]",
+          "key": 768576551,
+          "name": "功能类-天天签到抽奖-去完成-首页访特价领红包 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.jd.lib.babel.view.activity.BabelActivity",
+            "com.jd.lib.ttt.page.TTTMultiPageActivity",
+            "com.jingdong.app.mall.MainFrameActivity"
+          ],
+          "matchDelay": 1000,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "去完成",
+              "anyMatches": [
+                "@[text=\"去完成\"] -n [text~=\"首页访特价领红包.*\"] - View < View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *",
+                "@[text=\"去完成\"] < View[clickable=true] -n [text~=\"首页访特价领红包.*\"] - View < View < View < View <n View <n View - [getChild(0).getChild(0).text=\"01534650cf4462a6.png\"] < View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "京东首页-特价",
+              "matches": [
+                "@[text=\"特价\"] < RelativeLayout[clickable=true] < LinearLayout < HorizontalScrollView < RelativeLayout <n RelativeLayout < FrameLayout <n RelativeLayout < LinearLayout < FrameLayout <n RelativeLayout < [id=\"android:id/content\"]"
+              ],
+              "preKeys": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1376124654,
+          "name": "其他-天天刮京豆-去完成 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
           "activityIds": [
@@ -168300,14 +168551,15 @@
           "rules": [
             {
               "key": 0,
+              "name": "去完成|去浏览",
               "matches": [
-                "@[text~=\".*(去浏览|去完成)\"][clickable=true] - [text!*=\"AI\"] <n View <n View <n * <n [id^=\"bab_aid\"] < WebView < *"
+                "@[text~=\".*去(完成|浏览)\"][clickable=true] <n View <n View <n * <n [id^=\"bab_aid\"] < WebView < *"
               ]
             }
           ]
         },
         {
-          "key": 1902576642,
+          "key": 42648147,
           "name": "其他-天天刮京豆-去刮卡 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
@@ -168340,76 +168592,6 @@
               "key": 2,
               "matches": [
                 "View > TextView + View > @View[clickable=true] > [text~=\"[0-9]秒后自动关闭\"] + [desc=\"关闭\"]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 1376124654,
-          "name": "其他-京东省钱卡做任务得奖励-去访问 [664873568/gkd-subscript…]",
-          "enable": true,
-          "matchRoot": true,
-          "activityIds": [
-            "com.jingdong.app.mall.WebActivity"
-          ],
-          "matchDelay": 1000,
-          "resetMatch": "activity",
-          "forcedTime": 60000,
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "@[text=\"去访问\"][clickable=true] <n View -n [text=\"做任务得奖励\"] < View < View <n View < View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
-              ],
-              "excludeMatches": [
-                "@[text=\"签到\"][clickable=true] <n View <n View <n View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *",
-                "@TextView[clickable=true] - [getChild(0).text=\"领取成功，恭喜获得\"] < View < View <n View < [text=\"京东省钱卡\"] < *",
-                "@[text=\"领取奖励\"][clickable=true] <n View -n [text=\"做任务得奖励\"] < View < View <n View < View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *",
-                "@Image[clickable=true] -n [text=\"奖励已领取\"] < View < View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
-              ]
-            },
-            {
-              "key": 1,
-              "matches": [
-                "@[text=\"领取奖励\"][clickable=true] <n View -n [text=\"做任务得奖励\"] < View < View <n View < View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
-              ]
-            },
-            {
-              "key": 2,
-              "matches": [
-                "@Image[clickable=true] -n [text=\"奖励已领取\"] < View < View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
-              ],
-              "preKeys": [
-                1
-              ]
-            }
-          ]
-        },
-        {
-          "key": 1994140600,
-          "name": "功能类-京东省钱卡-签到 [664873568/gkd-subscript…]",
-          "enable": true,
-          "matchRoot": true,
-          "activityIds": [
-            "com.jingdong.app.mall.WebActivity"
-          ],
-          "matchDelay": 1000,
-          "resetMatch": "activity",
-          "forcedTime": 60000,
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "@[text=\"签到\"][clickable=true] <n View <n View <n View <n View <n [id=\"sskTopContentId\"] < [id=\"root\"] <n View < [text=\"京东省钱卡\"] < *"
-              ]
-            },
-            {
-              "key": 1,
-              "matches": [
-                "@TextView[clickable=true] - [getChild(0).text=\"领取成功，恭喜获得\"] < View < View <n View < [text=\"京东省钱卡\"] < *"
-              ],
-              "preKeys": [
-                0
               ]
             }
           ]
@@ -169098,7 +169280,7 @@
                 "@[desc$=\"去浏览\" || text$=\"去浏览\"][clickable=true] <n View < View <n View <n [name$=\"Dialog\"] < [name$=\"Dialog\"] <n View < [id=\"J_babelOptPage\"] <n [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < *"
               ],
               "excludeMatches": [
-                "@RelativeLayout[clickable=true] >n [text*=\"继续浏览\" || text=\"已完成\"]",
+                "[text~=\"继续浏览.*|已完成\"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id=\"android:id/content\"]",
                 "@RelativeLayout[childCount=1][clickable=true] - * < [id=\"android:id/content\"]"
               ]
             }
@@ -169254,37 +169436,6 @@
               "preKeys": [
                 0
               ]
-            },
-            {
-              "key": 2,
-              "name": "半屏弹窗-×-搜索页",
-              "matches": [
-                "[text=\"关闭\"] < @View[clickable=true] < View <n View < View < [id=\"mkt-fe-root\"] < View < WebView < *"
-              ],
-              "activityIds": [
-                "com.jd.lib.aigc.activity.AiHelpHomeActivity"
-              ],
-              "actionDelay": 1000,
-              "preKeys": [
-                3,
-                0
-              ]
-            },
-            {
-              "key": 3,
-              "name": "返回<",
-              "anyMatches": [
-                "@[desc=\"返回\"][clickable=true] < RelativeLayout < RelativeLayout < LinearLayout < LinearLayout <n FrameLayout < FrameLayout < ViewGroup < DrawerLayout < FrameLayout <n FrameLayout <n [id=\"android:id/content\"]",
-                "[desc=\"返回\"] < @ViewGroup[clickable=true] < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < RelativeLayout < FrameLayout < RelativeLayout < LinearLayout < LinearLayout <n FrameLayout < FrameLayout < ViewGroup < DrawerLayout < FrameLayout <n FrameLayout <n [id=\"android:id/content\"]"
-              ],
-              "activityIds": [
-                "com.jd.lib.search.view.Activity.ProductListActivity"
-              ],
-              "actionDelay": 2000,
-              "preKeys": [
-                1,
-                0
-              ]
             }
           ]
         },
@@ -169340,7 +169491,7 @@
                 "@TextView[clickable=true] - [text~=\"完成可得汪币.*\"] - [text!~=\"精选好物热卖中.*\"] <n View < View < View <n View < View < View < View < View - [text=\"close\"] < View < View <n View <n [id=\"root\"] < View < WebView < *"
               ],
               "excludeMatches": [
-                "@RelativeLayout[clickable=true] >n [text*=\"继续浏览\" || text=\"已完成\"]",
+                "[text~=\"继续浏览.*|已完成\"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id=\"android:id/content\"]",
                 "@RelativeLayout[childCount=1][clickable=true] - * < [id=\"android:id/content\"]"
               ]
             }
@@ -169366,7 +169517,7 @@
                 "@[text=\"close\"][clickable=true] - [text=\"offline_bottom_btn\"] <n View < View <n View <n [id=\"root\"] < View < WebView < *"
               ],
               "excludeMatches": [
-                "@RelativeLayout[clickable=true] >n [text*=\"继续浏览\" || text=\"已完成\"]",
+                "[text~=\"继续浏览.*|已完成\"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id=\"android:id/content\"]",
                 "@RelativeLayout[childCount=1][clickable=true] - * < [id=\"android:id/content\"]"
               ]
             },
@@ -169377,7 +169528,7 @@
                 "[id=\"newJoy\"] - @[name*=\"Image\"][clickable=true] <n View <n [id=\"root\"] < View < WebView < *"
               ],
               "excludeMatches": [
-                "@RelativeLayout[clickable=true] >n [text*=\"继续浏览\" || text=\"已完成\"]",
+                "[text~=\"继续浏览.*|已完成\"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id=\"android:id/content\"]",
                 "@RelativeLayout[childCount=1][clickable=true] - * < [id=\"android:id/content\"]",
                 "@[text=\"close\"][clickable=true] <n View < View <n View <n [id=\"root\"] < View < WebView < *"
               ],
@@ -169449,7 +169600,7 @@
         },
         {
           "key": 1739470356,
-          "name": "功能类-东东农场-签到领红包 [664873568/gkd-subscript…]",
+          "name": "弹窗广告-东东农场-签到领红包 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
           "activityIds": [
@@ -169495,6 +169646,16 @@
               "name": "精选活动推荐-×",
               "matches": [
                 "@[text=\"关闭\"][clickable=true] - [text=\"去完成\"] -n [text=\"精选活动推荐\"] < View < View < View < View <n [id^=\"bab_aid\"] < WebView < *"
+              ]
+            },
+            {
+              "key": 4,
+              "name": "关闭弹窗-×",
+              "matches": [
+                "@[text=\"关闭弹窗\"][clickable=true] <n View < View < View <n [id^=\"bab_aid\"] < WebView < *"
+              ],
+              "excludeMatches": [
+                "@[text=\"浇1次水解锁奖励（0/1)\"][clickable=true] <n View - [text=\"7天限时礼包\"] < View < View < View < View <n [id^=\"bab_aid\"] < WebView < *"
               ]
             }
           ]
@@ -171919,6 +172080,180 @@
               "key": 0,
               "matches": [
                 "[text=\"继续逛\"][clickable=true]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.jingdong.joyai.app",
+      "name": "京东AI购",
+      "groups": [
+        {
+          "key": 60738545,
+          "name": "其他-赚京豆-去提问 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "matchDelay": 1000,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "去提问",
+              "matches": [
+                "@[text=\"去提问\"] <n View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < WebView < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]"
+              ],
+              "activityIds": [
+                "com.jingdong.app.mall.WebActivity"
+              ],
+              "actionDelay": 2000
+            },
+            {
+              "key": 1,
+              "name": "发送",
+              "matches": [
+                "@[desc=\"发送\"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < RecyclerView < ViewPager <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id=\"android:id/content\"]"
+              ],
+              "activityIds": [
+                "com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity"
+              ],
+              "preKeys": [
+                0
+              ]
+            },
+            {
+              "key": 2,
+              "name": "赚京豆",
+              "matches": [
+                "@[text=\"赚京豆\"] <n [desc=\"赚京豆\"][clickable=true] < ViewGroup < FrameLayout <n RecyclerView < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < RecyclerView < ViewPager <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id=\"android:id/content\"]"
+              ],
+              "activityIds": [
+                "com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity"
+              ],
+              "actionDelay": 5000,
+              "preKeys": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1600534212,
+          "name": "其他-赚京豆-去体验 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.jd.lib.babel.view.activity.BabelActivity",
+            "com.jd.lib.ttt.page.TTTMultiPageActivity",
+            "com.jingdong.app.mall.WebActivity"
+          ],
+          "matchDelay": 1000,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "去体验",
+              "matches": [
+                "@[text=\"去体验\"] <n View < View <n View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < WebView < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]"
+              ],
+              "excludeMatches": [
+                "@[text~=\"去提问|去领取|好的\"] <n View < View <n View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < WebView < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]"
+              ],
+              "actionDelay": 2000
+            },
+            {
+              "key": 1,
+              "name": "频道页6s<",
+              "anyMatches": [
+                "@[text=\"\"][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < LinearLayout < ViewGroup < [id=\"android:id/content\"]",
+                "@[text=\"\"][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id=\"android:id/content\"]"
+              ],
+              "action": "back",
+              "actionDelay": 6000,
+              "preKeys": [
+                0,
+                1
+              ]
+            },
+            {
+              "key": 2,
+              "anyMatches": [
+                "@[desc=\"返回\"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]",
+                "@[desc=\"返回\"][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id=\"android:id/content\"]",
+                "@[desc=\"返回\"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id=\"android:id/content\"]"
+              ],
+              "action": "back",
+              "actionDelay": 6000,
+              "preKeys": [
+                0,
+                2
+              ]
+            },
+            {
+              "key": 3,
+              "matches": [
+                "[text=\"签到领现金\"] < RelativeLayout -n @[desc=\"返回\"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]",
+                "[text=\"挑好物逛京东特价版\"] < RelativeLayout -n @[desc=\"返回\"][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id=\"android:id/content\"]"
+              ],
+              "action": "back",
+              "actionDelay": 6000
+            },
+            {
+              "key": 4,
+              "name": "去领取",
+              "matches": [
+                "@[text=\"去领取\"] <n View < View <n View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < WebView < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]"
+              ]
+            },
+            {
+              "key": 5,
+              "name": "领取成功-好的-×",
+              "matches": [
+                "@TextView[index=parent.childCount.minus(1)] - [text=\"好的\"] <n View < View < View <n View < View < [id=\"J_babelOptPage\"] < [id=\"J_babelOpt\"] < [id^=\"bab_aid\"] < WebView < WebView < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id=\"android:id/content\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1169997348,
+          "name": "其他-欢迎使用京东AI购-同意 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.jingdong.app.mall.main.JoyAiPrivacyActivity"
+          ],
+          "actionMaximum": 1,
+          "matchTime": 10000,
+          "resetMatch": "app",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "@[text=\"同意\"][clickable=true] <n LinearLayout -n [text=\"欢迎使用京东AI购\"] < RelativeLayout < [id=\"android:id/content\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 283213790,
+          "name": "弹窗广告-× [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.jingdong.joyai.aimodule.MainActivity"
+          ],
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "@[desc=\"关闭\"] < FrameLayout[clickable=true] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout - LinearLayout > [id=\"android:id/content\"]"
               ]
             }
           ]
@@ -220169,7 +220504,7 @@
           "key": 1712719623,
           "name": "功能类-[上滑]继续看短剧 [topaltman/gkd-subscript…]",
           "enable": true,
-          "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次",
+          "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集/合集]时,每5秒[上滑]1次",
           "swipeArg": {
             "start": {
               "x": "screenWidth/2",
@@ -254618,6 +254953,17 @@
             },
             {
               "key": 5,
+              "name": "钱包页",
+              "matches": [
+                "ImageView < FrameLayout - [id*=\"cj_plugin\"] < FrameLayout < FrameLayout - * @ViewGroup < ViewGroup + ViewGroup[height=0] <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id=\"android:id/content\"]"
+              ],
+              "action": "back",
+              "activityIds": [
+                "com.bytedance.android.anniex.container.AnnieXHostActivity"
+              ]
+            },
+            {
+              "key": 6,
               "name": "任务完成 恭喜获得-开心收下",
               "matches": [
                 "ImageView[height>0] < @ViewGroup < ViewGroup - ViewGroup < ViewGroup - ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id=\"android:id/content\"]"
@@ -254779,7 +255125,7 @@
         },
         {
           "key": 1480342974,
-          "name": "其他-省钱豆-查电费/看电费账单 [664873568/gkd-subscript…]",
+          "name": "弹窗广告-省钱豆-查电费/看电费账单 [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
           "activityIds": [
@@ -254802,13 +255148,10 @@
             },
             {
               "key": 1,
+              "name": "弹窗广告-×",
               "anyMatches": [
                 "@[desc=\"关闭\"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id=\"android:id/content\"]",
                 "@[desc=\"关闭\"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id=\"android:id/content\"]"
-              ],
-              "preKeys": [
-                0,
-                2
               ]
             },
             {
@@ -265223,6 +265566,38 @@
         },
         {
           "key": 1852019237,
+          "name": "弹窗广告-看视频-观看*秒广告领取奖励 [664873568/gkd-subscript…]",
+          "enable": true,
+          "matchRoot": true,
+          "activityIds": [
+            "com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity"
+          ],
+          "matchDelay": 1000,
+          "resetMatch": "activity",
+          "forcedTime": 60000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "关闭广告",
+              "matches": [
+                "@[text~=\"观看.*秒广告领取奖励 ｜ 关闭广告\"][vid=\"beizi_reward_video_ad_get_rewards_close_tv\"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id=\"android:id/content\"]"
+              ],
+              "excludeMatches": [
+                "@[text=\"放弃奖励\"][vid=\"beizi_reward_video_quit_dialog_close_ad_tv\"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id=\"android:id/content\"]"
+              ],
+              "actionDelay": 5000
+            },
+            {
+              "key": 1,
+              "name": "放弃奖励",
+              "matches": [
+                "@[text=\"放弃奖励\"][vid=\"beizi_reward_video_quit_dialog_close_ad_tv\"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id=\"android:id/content\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 438425731,
           "name": "其他-看视频-跳过kwad [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
@@ -265277,7 +265652,7 @@
           ]
         },
         {
-          "key": 438425731,
+          "key": 308986412,
           "name": "其他-*秒后即可领取奖励-× [664873568/gkd-subscript…]",
           "enable": true,
           "matchRoot": true,
@@ -268794,7 +269169,7 @@
               "key": 0,
               "name": "点击领取",
               "matches": [
-                "[text=\"点击领取\"] <n View + @Button[text~=\".*点击领取\"][clickable=true] <n View <n View < View <n View < View < View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup < [vid=\"tms_fragment_container\"]"
+                "@[text=\"点击领取\"] <n View + Button[text~=\".*点击领取\"][clickable=true] <n View <n View < View <n View < View < View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup < [vid=\"tms_fragment_container\"]"
               ]
             }
           ]
@@ -272599,7 +272974,7 @@
             {
               "key": 2,
               "matches": [
-                "@[text=\"\"][clickable=true] - [text=\"\"] < View < View < View < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@[text=\"\"][clickable=true] - [text=\"\"] < View < View < View < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "actionDelay": 5000
             }
@@ -272620,7 +272995,7 @@
             {
               "key": 0,
               "matches": [
-                "@Button[clickable=true] - Image < View < View <n View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[clickable=true] - Image < View < View <n View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ]
             }
           ]
@@ -272637,11 +273012,11 @@
             {
               "key": 0,
               "matches": [
-                "@Button[text$=\"元\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[text$=\"元\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "excludeMatches": [
                 "ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id=\"android:id/content\"]",
-                "@Button[clickable=true] - Image < View < View <n View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[clickable=true] - Image < View < View <n View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "action": "clickCenter",
               "activityIds": [
@@ -272689,7 +273064,7 @@
             {
               "key": 4,
               "matches": [
-                "@Button[text=\"领取奖励\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[text=\"领取奖励\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "activityIds": [
                 "com.qq.e.ads.DialogActivity",
@@ -272710,11 +273085,11 @@
             {
               "key": 0,
               "matches": [
-                "@Button[text$=\"元\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[text$=\"元\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "excludeMatches": [
                 "ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id=\"android:id/content\"]",
-                "@Button[clickable=true] - Image < View < View <n View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[clickable=true] - Image < View < View <n View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "action": "clickCenter",
               "activityIds": [
@@ -272751,7 +273126,7 @@
             {
               "key": 3,
               "matches": [
-                "@Button[text=\"领取奖励\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@Button[text=\"领取奖励\"][clickable=true] <n View <n View < View <n View < View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "activityIds": [
                 "fliggyx.android.unicorn.ActWebviewActivity"
@@ -272774,16 +273149,16 @@
             {
               "key": 0,
               "matches": [
-                "@[text=\"领取奖励\"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@[text=\"领取奖励\"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ]
             },
             {
               "key": 1,
               "matches": [
-                "@[text=\"立即领\"][clickable=true] <n View <n View <n View < View <n View <n View <n View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@[text=\"立即领\"][clickable=true] <n View <n View <n View < View <n View <n View <n View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ],
               "excludeMatches": [
-                "@[text~=\".*能量|领取奖励\"][clickable=true] -2 [text!~=\"逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页\"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id=\"pcraft-container\"] < [id=\"root\"] < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
+                "@[text~=\".*能量|领取奖励\"][clickable=true] -2 [text!~=\"逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页\"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id=\"pcraft-container\"] < View < WebView < * <n WebView <n [vid=\"trip_pull_container\"]"
               ]
             }
           ]
@@ -273036,7 +273411,7 @@
             {
               "key": 1,
               "matches": [
-                "@[id=\"_scrollView\"][childCount>1] <n [id=\"app\"] < [id=\"root\"] + [getChild(0).text=\"需要下滑浏览更多才能领取奖励哦\"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id=\"android:id/content\"]"
+                "@[id=\"_scrollView\"][childCount>1] <n View < View + [getChild(0).text=\"需要下滑浏览更多才能领取奖励哦\"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id=\"android:id/content\"]"
               ],
               "swipeArg": {
                 "start": {
@@ -273053,7 +273428,7 @@
             {
               "key": 2,
               "matches": [
-                "@TextView < View <n View <n View <n View < [id=\"_scrollView\"][childCount=1] <n [id=\"app\"] < [id=\"root\"] + [getChild(0).text=\"需要下滑浏览更多才能领取奖励哦\"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id=\"android:id/content\"]"
+                "@TextView < View <n View <n View <n View < [id=\"_scrollView\"][childCount=1] <n View < View + [getChild(0).text=\"需要下滑浏览更多才能领取奖励哦\"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id=\"android:id/content\"]"
               ]
             },
             {
@@ -273309,20 +273684,20 @@
               "key": 0,
               "name": "点击后浏览*秒可获得奖励哦",
               "matches": [
-                "[text~=\"点击浏览.*秒\"][id=\"time-tips\"] <n @View < [id=\"app\"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
+                "[text~=\"点击浏览.*秒\"][id=\"time-tips\"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "excludeMatches": [
-                "[text=\"恭喜已获得奖励\"][id=\"app-tips\"] <n @View < [id=\"app\"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
+                "[text=\"恭喜已获得奖励\"][id=\"app-tips\"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ]
             },
             {
               "key": 1,
               "name": "去浏览*秒免看此广告",
               "matches": [
-                "@[text=\"我要加速\"][id=\"btn-text\"] < [id=\"main-button\"] <n View < View < View <n [id=\"app\"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
+                "@[text=\"我要加速\"][id=\"btn-text\"] < [id=\"main-button\"] <n View < View < View <n View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "excludeMatches": [
-                "@[text=\"恭喜提前获得奖励\"][id=\"state-message\"] <n View < View < View <n [id=\"app\"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
+                "@[text=\"恭喜提前获得奖励\"][id=\"state-message\"] <n View < View < View <n View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ]
             },
             {
@@ -273332,7 +273707,7 @@
                 "ImageView[width=height][index=parent.childCount.minus(1)] < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ],
               "excludeMatches": [
-                "[text~=\"点击浏览.*秒\"][id=\"time-tips\"] <n @View < [id=\"app\"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
+                "[text~=\"点击浏览.*秒\"][id=\"time-tips\"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id=\"android:id/content\"]"
               ]
             }
           ]
@@ -273702,13 +274077,20 @@
             },
             {
               "key": 2,
+              "name": "是否要下载此文件？-取消",
+              "matches": [
+                "@[text=\"取消\"][clickable=true] < LinearLayout < ScrollView <n LinearLayout < [id=\"android:id/content\"]"
+              ]
+            },
+            {
+              "key": 3,
               "name": "放弃下载",
               "matches": [
                 "@[text=\"放弃下载\"][vid=\"sdm_confirm_dialog_give_up\"][clickable=true] <n RelativeLayout < [id=\"android:id/content\"]"
               ]
             },
             {
-              "key": 3,
+              "key": 4,
               "name": "×",
               "matches": [
                 "@ImageView[width=height][index=parent.childCount.minus(1)][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id=\"android:id/content\"]"
@@ -273718,7 +274100,7 @@
               ]
             },
             {
-              "key": 4,
+              "key": 5,
               "name": "完成APP下载-即可领取奖励",
               "matches": [
                 "TextView - @ImageView[width=height][clickable=true] - ImageView < LinearLayout < RelativeLayout < [id=\"android:id/content\"]"
@@ -288819,6 +289201,30 @@
                 "[vid=\"chat_item_content_layout\"]"
               ],
               "actionMaximumKey": 0
+            }
+          ]
+        },
+        {
+          "key": 1316638136,
+          "name": "其他-局部广告 [topaltman/gkd-subscript…]",
+          "enable": true,
+          "desc": "点击关闭",
+          "fastQuery": true,
+          "activityIds": [
+            "com.tencent.mobileqq.activity.SplashActivity"
+          ],
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "@ImageView[desc=\"关闭\"][clickable=true] <n RelativeLayout - RelativeLayout >3 ImageView[desc=\"快捷入口\"]"
+              ]
+            },
+            {
+              "key": 1,
+              "matches": [
+                "@ImageView[width<100 && height<100][clickable=true] - TextView[text!=null] <n * + * >3 ImageView[desc=\"快捷入口\"]"
+              ]
             }
           ]
         },
