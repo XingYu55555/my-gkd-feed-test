@@ -1,7 +1,7 @@
 {
   "id": 1543700535,
   "name": "My Personal GKD Feed",
-  "version": 6,
+  "version": 7,
   "updateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "categories": [
@@ -10622,25 +10622,6 @@
           "enable": false
         }
       ]
-    },
-    {
-      "key": 691361545,
-      "name": "更新提示-安全全局 [lenoreric/gk-lemon-d]",
-      "enable": true,
-      "desc": "关闭应用的更新提示",
-      "fastQuery": true,
-      "order": -9,
-      "rules": [
-        {
-          "key": 0,
-          "matches": [
-            "[text=\"暂不升级\"]"
-          ]
-        }
-      ],
-      "matchAnyApp": true,
-      "matchSystemApp": false,
-      "matchLauncher": false
     },
     {
       "key": 2063000228,
@@ -44415,6 +44396,24 @@
           ]
         },
         {
+          "key": 165407264,
+          "name": "开屏广告-规则 [ll8194/gkd-rules]",
+          "enable": true,
+          "action": "clickCenter",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
           "key": 546263544,
           "name": "其他-局部广告-消息列表上方广告 [yxgooo/sample-app]",
           "enable": true,
@@ -44466,7 +44465,7 @@
           "key": 1899777055,
           "name": "其他-滑块验证 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261118",
+          "desc": "261219",
           "action": "swipe",
           "swipeArg": {
             "start": {
@@ -44487,6 +44486,7 @@
             {
               "key": 0,
               "anyMatches": [
+                "TextView[text=\"亲，请拖动下方滑块完成验证\"] + TextView[text=\"通过验证以确保正常访问\"] + View > View > View > View",
                 "TextView[text=\"通过验证以确保正常访问\"] + View > View > View > View"
               ]
             }
@@ -47916,23 +47916,6 @@
           ],
           "actionMaximum": 1,
           "resetMatch": "app",
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "ImageView[id=\"com.android.contacts:id/img_close_btn\"]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 527326151,
-          "name": "弹窗广告-全屏广告-弹窗广告 [lenoreric/gk-lemon-d]",
-          "enable": true,
-          "desc": "点击关闭",
-          "activityIds": [
-            "com.mobile.businesshall.ui.main.home.IndependentBusinessHomeActivity"
-          ],
           "rules": [
             {
               "key": 0,
@@ -53605,6 +53588,25 @@
           ]
         },
         {
+          "key": 1113528167,
+          "name": "开屏广告-点跳过 [ll8194/gkd-rules]",
+          "enable": true,
+          "desc": "开屏页倒计时「跳过」按钮",
+          "action": "clickCenter",
+          "actionMaximum": 1,
+          "matchTime": 10000,
+          "resetMatch": "app",
+          "order": -10,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
           "key": 1731174515,
           "name": "功能类-补充·奥怪｜功能类-截屏分享 [reev3sx/gkd-personal-su…]",
           "enable": true,
@@ -57546,6 +57548,32 @@
               "activityIds": [
                 "com.android.packageinstaller.permission.ui.GrantPermissionsActivity",
                 "com.baidu.baidumaps.MapsActivity"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 262525830,
+          "name": "开屏广告-点跳过 [ll8194/gkd-rules]",
+          "enable": true,
+          "desc": "文字兜底 + 美数 SDK 自绘「跳过」按 id 点",
+          "action": "clickCenter",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+              ]
+            },
+            {
+              "key": 1,
+              "desc": "美数 SDK 自绘跳过（无文字，位置随机）",
+              "matches": [
+                "[vid=\"ms_skipView\"]"
               ]
             }
           ]
@@ -81775,7 +81803,7 @@
           "key": 1372119107,
           "name": "其他-获取验证码 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "251205，领奖与获取验证码在同一页面，容易冲突",
+          "desc": "261219，领奖与获取验证码在同一页面，容易冲突",
           "activityIds": [
             "com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity"
           ],
@@ -81784,7 +81812,8 @@
           "rules": [
             {
               "key": 0,
-              "matches": [
+              "anyMatches": [
+                "View > View[id=\"smsCode\"] > Button[text=\"获取验证码\"][id=\"send\"][clickable=true][visibleToUser=true]",
                 "@[text=\"获得验证码\"] + [text=\"确认办理\"]"
               ]
             }
@@ -81870,7 +81899,7 @@
           "key": 642578696,
           "name": "弹窗广告-弹窗，做任务 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261211，排除转存资源",
+          "desc": "261219，排除转存资源",
           "activityIds": [
             "com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity"
           ],
@@ -81885,7 +81914,8 @@
                 "View > View > TextView + TextView[text=\"去转存\"][clickable=true][visibleToUser=true]",
                 "View > View > TextView + TextView[text=\"去上传\"][clickable=true][visibleToUser=true]",
                 "View > View > TextView + TextView[text=\"去体验\"][visibleToUser=true]",
-                "View > View > TextView[text=\"返回领奖\"][clickable=true][visibleToUser=true]"
+                "View > View > TextView[text=\"返回领奖\"][clickable=true][visibleToUser=true]",
+                "WebView[text=\"智能抠图\"] > View > View > TextView[text=\"\"][clickable=true][visibleToUser=true] + @TextView[text=\"\"][clickable=true][visibleToUser=true] + View > TextView[text=\"已为您优选美图秀秀能力进行处理\"]"
               ],
               "excludeMatches": [
                 "View > View > TextView[text=\"转存资源签到\"] + TextView[text=\"换一批 >\"][clickable=true][visibleToUser=true]"
@@ -81978,6 +82008,25 @@
         },
         {
           "key": 1304843984,
+          "name": "其他-返回 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261219",
+          "action": "back",
+          "activityIds": [
+            "com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "WebView[text=\"智能抠图\"][visibleToUser=true] > View > View > TextView[text=\"已帮您保存到：[文件-AI空间-其他AI工具-智能抠图] 啦\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1328092914,
           "name": "通知提示-开启通知 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "251205",
@@ -81996,7 +82045,7 @@
           ]
         },
         {
-          "key": 1328092914,
+          "key": 729817762,
           "name": "弹窗广告-弹窗 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "251118，增加开启通知",
@@ -82016,7 +82065,7 @@
           ]
         },
         {
-          "key": 729817762,
+          "key": 422417262,
           "name": "更新提示-发现新版本 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "251208",
@@ -82035,7 +82084,7 @@
           ]
         },
         {
-          "key": 422417262,
+          "key": 1590011787,
           "name": "通知提示-服务通知，X掉 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260702",
@@ -82054,7 +82103,7 @@
           ]
         },
         {
-          "key": 1590011787,
+          "key": 1038514332,
           "name": "其他-AI相机任务，前往查看 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261212",
@@ -82074,7 +82123,7 @@
           ]
         },
         {
-          "key": 1038514332,
+          "key": 819219486,
           "name": "其他-AI相机任务，完成并上传 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261216",
@@ -121724,6 +121773,11 @@
             {
               "key": 0,
               "anyMatches": [
+                "Dialog > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"去了解\" || text=\"去开通\"]",
+                "Dialog > View > View > @Button[clickable=true][visibleToUser=true][text=\"关闭\"] - View >n TextView[text=\"去抢购\"]",
+                "Dialog[text=\"兑换成功！\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View TextView[text^=\"兑换成功\"]",
+                "Dialog > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >  View > Button[text=\"导流权益\"]",
+                "Dialog[text=\"任务领取奖励\"] > Button[text=\"关闭奖励弹窗\"][clickable=true][visibleToUser=true]",
                 "View > View > @Image[text=\"关闭弹窗\"][clickable=false][visibleToUser=true] + Image[text.length=0]",
                 "View > View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + Image[clickable=true][visibleToUser=true]",
                 "View > View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + View >n TextView[text=\"立即更换\"]",
@@ -121731,7 +121785,16 @@
                 "View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] +n View > TextView[text=\"仍要赎回\"]",
                 "View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + View >n TextView[text=\"再买一笔\"]",
                 "View > @Image[text=\"关闭弹窗\"][clickable=false][visibleToUser=true] + View > View > View > Image[text=\"original?hm_biz=mybank_fund\"]",
-                "View > View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + View TextView[text=\"去买入\"]"
+                "View > View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + View TextView[text=\"去买入\"]",
+                "Dialog[text=\"恭喜抽中AI免费体验\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
+                "Dialog[text=\"恭喜获得隐藏福利\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text=\"去完成\"]",
+                "Dialog[text=\"恭喜抽中惊喜福利\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"恭喜抽中惊喜福利\" || text*=\"去\"]",
+                "Dialog[text=\"恭喜获得惊喜福利\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"恭喜获得惊喜福利\" || text*=\"去\"]",
+                "Dialog[text=\"恭喜获得惊喜福利\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"去领取\" || text=\"去看看\"][clickable=true][visibleToUser=true]",
+                "Dialog[text=\"恭喜获得今日食材\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text*=\"开心收下\"]",
+                "Dialog[text=\"恭喜获得合成奖励\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text=\"开心收下\"]",
+                "Dialog[text=\"恭喜免费升级扫码点单\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"去了解\"]",
+                "Dialog[text=\"恭喜免费升级手机点单\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text=\"去了解\"]"
               ]
             }
           ]
@@ -121968,12 +122031,13 @@
           "key": 1562695376,
           "name": "其他-还款和余额宝操作后，送体验金和各种券，快点击，立即领取，去使用 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261216",
+          "desc": "261219",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
           "actionCd": 2000,
           "resetMatch": "match",
+          "forcedTime": 3000,
           "rules": [
             {
               "key": 0,
@@ -122216,11 +122280,14 @@
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main"
           ],
+          "actionCd": 700,
           "resetMatch": "match",
+          "forcedTime": 3000,
           "rules": [
             {
               "key": 0,
               "anyMatches": [
+                "Dialog > View > View > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View > Button[text=\"我知道了\"]",
                 "Button[clickable=true][text=\"我知道了\"] <n View + Button[clickable=true][visibleToUser=true][text=\"关闭\"]"
               ]
             }
@@ -138682,24 +138749,6 @@
               "key": 0,
               "matches": [
                 "@ViewGroup[desc=\"Close\"] <n ViewGroup < ViewGroup <2 [vid=\"results\"]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 246815274,
-          "name": "功能类-自动关闭迷你播放器 [lenoreric/gk-lemon-d]",
-          "enable": true,
-          "desc": "点击关闭迷你播放器",
-          "fastQuery": true,
-          "activityIds": [
-            "com.google.android.apps.youtube.app.watchwhile.MainActivity"
-          ],
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "[vid=\"modern_miniplayer_close\"]"
               ]
             }
           ]
@@ -179140,6 +179189,31 @@
       ]
     },
     {
+      "id": "com.king.skg",
+      "name": "SKG健康",
+      "groups": [
+        {
+          "key": 103567036,
+          "name": "开屏广告-点跳过 [ll8194/gkd-rules]",
+          "enable": true,
+          "desc": "开屏页右下角「跳过 n」倒计时按钮",
+          "action": "clickCenter",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "com.kk.ysk3.tz12063k",
       "name": "可可影视",
       "groups": [
@@ -211350,24 +211424,6 @@
           ]
         },
         {
-          "key": 450815243,
-          "name": "弹窗广告-全屏广告-弹窗广告 [lenoreric/gk-lemon-d]",
-          "enable": true,
-          "desc": "点击关闭",
-          "fastQuery": true,
-          "activityIds": [
-            "com.netease.cloudmusic.music.biz.rn.activity.LayerReactNativeActivity"
-          ],
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "@ViewGroup[clickable=true] - ViewGroup > ViewGroup > [text^=\"识别您正在使用\"]"
-              ]
-            }
-          ]
-        },
-        {
           "key": 94651808,
           "name": "开屏广告-补充·言木七｜限时-开屏广告 [reev3sx/gkd-personal-su…]",
           "enable": true,
@@ -215033,24 +215089,6 @@
           "actionMaximum": 1,
           "matchTime": 10000,
           "resetMatch": "app",
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "[vid=\"closeDialogIv\"][visibleToUser=true]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 819680344,
-          "name": "弹窗广告-全屏广告-弹窗广告 [lenoreric/gk-lemon-d]",
-          "enable": true,
-          "desc": "点击关闭",
-          "fastQuery": true,
-          "activityIds": [
-            "com.niu.cloud.modules.carmanager.CarLinkStartActivity"
-          ],
           "rules": [
             {
               "key": 0,
@@ -269476,7 +269514,7 @@
           "key": 897053920,
           "name": "功能类-签到红包 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261007，添加 立即使用，删除聊天，消息通知，弹窗，领奖",
+          "desc": "261219，添加 立即使用，删除聊天，消息通知，弹窗，领奖",
           "activityIds": [
             "com.taobao.tao.welcome.Welcome",
             "com.taobao.themis.container.app.TMSActivity"
@@ -269486,6 +269524,7 @@
             {
               "key": 0,
               "anyMatches": [
+                "ListView > View > Image + View + Button[text=\"领取奖励\"][clickable=true][visibleToUser=true]",
                 "View > View > Image[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "FrameLayout > FrameLayout > FrameLayout > View[desc=\"确认删除聊天吗？\"] +n View[desc=\"删除\"][clickable=true][visibleToUser=true]",
                 "View > View > View > @Image[text=\"O1CN01eVP9R729P4urD3Wq4_!!6000000008059-2-tps-112-112\"][clickable=true][visibleToUser=true] + TextView[text*=\"消息通知\"] +n TextView[text=\"去开启\"]",
@@ -296593,23 +296632,6 @@
           ]
         },
         {
-          "key": 256893897,
-          "name": "功能类-自动打卡 [lenoreric/gk-lemon-d]",
-          "enable": true,
-          "action": "clickCenter",
-          "activityIds": [
-            "com.tencent.wework.common.web.JsWebActivity"
-          ],
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "@[text=\"确认\"] - * > [text$=\"请重新运行该事务。\"]"
-              ]
-            }
-          ]
-        },
-        {
           "key": 1905245338,
           "name": "功能类-自动领红包 [topaltman/gkd-subscript…]",
           "enable": true,
@@ -303553,7 +303575,7 @@
         },
         {
           "key": 472502548,
-          "name": "功能类-签到成功 [azad4ever2nd/subscripti…]",
+          "name": "功能类-小程序，签到成功 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "",
           "activityIds": [
@@ -303575,7 +303597,7 @@
         },
         {
           "key": 761097674,
-          "name": "弹窗广告-抽奖弹窗，谢谢参与，知道了 [azad4ever2nd/subscripti…]",
+          "name": "弹窗广告-小程序，抽奖弹窗，谢谢参与，知道了 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261031，未中奖，添加招商立减金",
           "activityIds": [
@@ -303602,7 +303624,7 @@
         },
         {
           "key": 1064259092,
-          "name": "其他-0元购，立即抢购 [azad4ever2nd/subscripti…]",
+          "name": "其他-小程序，0元购，立即抢购 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260621",
           "activityIds": [
@@ -303625,7 +303647,7 @@
         },
         {
           "key": 1402231888,
-          "name": "其他-0元购上限 [azad4ever2nd/subscripti…]",
+          "name": "其他-小程序，0元购上限 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260621",
           "action": "back",
@@ -303648,7 +303670,7 @@
         },
         {
           "key": 1043281806,
-          "name": "其他-0元购已抢光 [azad4ever2nd/subscripti…]",
+          "name": "其他-小程序，0元购已抢光 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260621",
           "action": "back",
@@ -303671,7 +303693,7 @@
         },
         {
           "key": 1806630671,
-          "name": "其他-暂不领取权益 [azad4ever2nd/subscripti…]",
+          "name": "其他-小程序，暂不领取权益 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "D,双标卡权益",
           "activityIds": [
@@ -303694,7 +303716,7 @@
         },
         {
           "key": 774911765,
-          "name": "弹窗广告-弹窗，会员惊喜开学季 [azad4ever2nd/subscripti…]",
+          "name": "弹窗广告-小程序，弹窗，会员惊喜开学季 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261108，添加 U惠湖北弹窗",
           "action": "clickCenter",
@@ -303721,7 +303743,7 @@
         },
         {
           "key": 2074182339,
-          "name": "其他-幸运扭蛋机，0次抽奖机会，返回 [azad4ever2nd/subscripti…]",
+          "name": "其他-小程序，幸运扭蛋机，0次抽奖机会，返回 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260913",
           "action": "back",
@@ -303746,9 +303768,9 @@
         },
         {
           "key": 1022875089,
-          "name": "弹窗广告-弹窗，签到，去抽奖 [azad4ever2nd/subscripti…]",
+          "name": "弹窗广告-小程序，弹窗，签到，去抽奖 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261211",
+          "desc": "261219",
           "activityIds": [
             "com.unionpay.liteapp.app.UPLiteAppActivity0",
             "com.unionpay.liteapp.app.UPLiteAppActivity1",
@@ -303758,7 +303780,7 @@
           ],
           "actionDelay": 500,
           "resetMatch": "match",
-          "forcedTime": 3000,
+          "forcedTime": 6000,
           "rules": [
             {
               "key": 0,
@@ -325091,32 +325113,6 @@
           ]
         },
         {
-          "key": 951368303,
-          "name": "通知提示-权限提示-通知权限 [lenoreric/gk-lemon-d]",
-          "enable": true,
-          "fastQuery": true,
-          "activityIds": [
-            "com.xingin.authorization.NotificationAuthorizationTranslucentActivity",
-            "com.xingin.comment.input.ui.NoteCommentActivity",
-            "com.xingin.im.ui.activity.ChatActivity",
-            "com.xingin.im.ui.message.msgcenter.MsgCenterActivity",
-            "com.xingin.matrix.notedetail.NoteDetailActivity",
-            "com.xingin.matrix.notedetail.r10.comment.r10.NoteCommentActivity",
-            "com.xingin.xhs.index.v2.IndexActivityV2",
-            "com.xingin.xhs.notification.NotificationAuthorizationTranslucentActivity"
-          ],
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "@ImageView[clickable=true][visibleToUser=true] - LinearLayout > [text*=\"通知\"]"
-              ]
-            }
-          ]
-        },
-        {
           "key": 1318707907,
           "name": "弹窗广告-权限提示-通知权限 [topaltman/gkd-subscript…]",
           "enable": true,
@@ -337301,6 +337297,25 @@
           ]
         },
         {
+          "key": 1635078159,
+          "name": "开屏广告-点跳过 [ll8194/gkd-rules]",
+          "enable": true,
+          "desc": "开屏页右下角「跳过 n」倒计时按钮",
+          "action": "clickCenter",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
           "key": 1905782987,
           "name": "开屏广告-规则 [mrlctate/gkd-mrlc]",
           "enable": true,
@@ -343553,6 +343568,53 @@
               "key": 0,
               "matches": [
                 "@ImageView[childCount=0][text=null][desc=null][id=null][visibleToUser=true][width<90 && height<90] < FrameLayout[childCount=1][text=null][desc=null][id=null][parent.childCount>3] <n FrameLayout >(2,3) [text^=\"立即\" || text$=\"详情\" || text^=\"了解\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.zcshou.gogogo",
+      "name": "影梭",
+      "groups": [
+        {
+          "key": 1239750415,
+          "name": "弹窗广告-更新弹窗-忽略一次 [ll8194/gkd-rules]",
+          "enable": true,
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[vid=\"update_ignore\"]"
+              ],
+              "anyMatches": [
+                "[vid=\"update_title\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1418460297,
+          "name": "开屏广告-启动页-进入应用 [ll8194/gkd-rules]",
+          "enable": true,
+          "desc": "首次启动欢迎页，自动点「进入应用」（协议框需已勾选）",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text=\"进入应用\"][visibleToUser=true]"
+              ],
+              "anyMatches": [
+                "[text*=\"已阅读《用户协议》\"]"
               ]
             }
           ]
@@ -354685,6 +354747,25 @@
               "key": 0,
               "matches": [
                 "@ImageView[clickable=true][vid=\"a\"][width<111 && height<111] <<(10-n) [id=\"android:id/content\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 56294062,
+          "name": "开屏广告-点跳过 [ll8194/gkd-rules]",
+          "enable": true,
+          "desc": "开屏页右下角「跳过 n」倒计时按钮",
+          "action": "clickCenter",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "matchTime": 20000,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
               ]
             }
           ]
