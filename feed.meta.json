@@ -17,11 +17,11 @@
     "dlbzm/gkd-merged-subscription",
     "emptylight370/gkd-subscription",
     "gekkxxlloxo/gkd-subscription-aggregator",
+    "k-s-d-m/gkd-subscription-public",
     "ll8194/gkd-rules",
     "ltt2077/gkd-merged",
     "mrlctate/gkd-mrlc",
     "nisconder/nisconder-gkd-subscription",
-    "reev3sx/gkd-personal-subscription",
     "ry4nyu/gkd-rule",
     "topaltman/gkd-subscription",
     "volcanosahrimp/gkd-rule",
@@ -30,13 +30,13 @@
     "yxgooo/sample-app"
   ],
   "subscriptionId": 1543700535,
-  "version": 10,
-  "contentHash": "4dafb83855d81e9ced4f4814aa731cc87f524971460220d8fe34f1bb4d5a1efd",
-  "generatedAt": "2026-12-20T19:21:12.803Z",
+  "version": 11,
+  "contentHash": "e81e8ddc96d98d985f5cf618e4b71c0ebe54f96e55300e956a57dbabfab89fe2",
+  "generatedAt": "2026-12-21T10:33:58.877Z",
   "stats": {
-    "appCount": 1235,
+    "appCount": 1238,
     "globalGroupCount": 20,
-    "ruleCount": 28726,
+    "ruleCount": 28744,
     "customRuleCount": 0,
     "upstreamCount": 20
   }
