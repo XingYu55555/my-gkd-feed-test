@@ -1,7 +1,7 @@
 {
   "id": 1543700535,
   "name": "My Personal GKD Feed",
-  "version": 12,
+  "version": 13,
   "updateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "categories": [
@@ -123936,7 +123936,7 @@
           "key": 2125371177,
           "name": "弹窗广告-弹窗，各种弹窗，关闭弹窗 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261220，fastQuery=false",
+          "desc": "261222，fastQuery=false",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
@@ -123947,6 +123947,8 @@
             {
               "key": 0,
               "anyMatches": [
+                "Dialog[text=\"你有补贴即将过期\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
+                "Dialog[text=\"抽中1次AI砍价机会\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"恭喜获得大牌爆品\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"去抽更多福利\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"去了解\" || text=\"去开通\"]",
@@ -140223,18 +140225,20 @@
         },
         {
           "key": 1181926713,
-          "name": "其他-已领完，返回 [azad4ever2nd/subscripti…]",
+          "name": "弹窗广告-弹窗，浏览器打开 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261221",
-          "action": "back",
+          "desc": "261222",
+          "fastQuery": true,
           "activityIds": [
             "com.cmccit.webview.ac.CommonHtml5Activity"
           ],
+          "resetMatch": "match",
           "rules": [
             {
               "key": 0,
-              "matches": [
-                "View > View > Image[text=\"b7d049161c54463e9b531bc4f5a8606d20261116\"] + Image[text=\"mgrupload.d920b658d45a452b91a451b6f770ca1920260715\"]"
+              "anyMatches": [
+                "Image[text=\"mgrupload.d920b658d45a452b91a451b6f770ca1920260715\"] - Image[text=\"b7d049161c54463e9b531bc4f5a8606d20261116\"] <<n LinearLayout + RelativeLayout Button[vid=\"title_close_btn\"][desc=\"关闭\"]",
+                "RelativeLayout > Button[text=\"浏览器打开\"][vid=\"dialog_btn2\"][clickable=true][visibleToUser=true]"
               ]
             }
           ]
@@ -140461,19 +140465,18 @@
         },
         {
           "key": 1563089923,
-          "name": "弹窗广告-弹窗，浏览器打开 [azad4ever2nd/subscripti…]",
+          "name": "其他-占位，已领完，返回 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261112",
-          "fastQuery": true,
+          "desc": "261221",
+          "action": "back",
           "activityIds": [
             "com.cmccit.webview.ac.CommonHtml5Activity"
           ],
-          "resetMatch": "match",
           "rules": [
             {
               "key": 0,
               "matches": [
-                "RelativeLayout > Button[text=\"浏览器打开\"][vid=\"dialog_btn2\"][clickable=true][visibleToUser=true]"
+                "View > View > Image[text=\"b7d049161c54463e9b531bc4f5a8606d20261116\"] + Image[text=\"mgrupload.d920b658d45a452b91a451b6f770ca1920260715\"]"
               ]
             }
           ]
@@ -140540,16 +140543,17 @@
           "key": 1235845564,
           "name": "弹窗广告-弹窗，获取验证码， [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261208",
+          "desc": "261222",
           "activityIds": [
             "com.cmccit.webview.ac.CommonHtml5Activity"
           ],
-          "actionCd": 2000,
           "resetMatch": "match",
+          "forcedTime": 3000,
           "rules": [
             {
               "key": 0,
               "anyMatches": [
+                "View > View > TextView + EditText + TextView[text=\"获取验证码\"][clickable=true][visibleToUser=true]",
                 "View > View > TextView + EditText + Button[text=\"获取验证码\"][clickable=true][visibleToUser=true]",
                 "View > View > TextView[text=\"温馨提示\"] + TextView + View > TextView[text=\"获取验证码\"][clickable=true][visibleToUser=true]"
               ]
@@ -171981,6 +171985,25 @@
               "key": 0,
               "matches": [
                 "View > View > TextView[text=\"\"][clickable=true][visibleToUser=true] + TextView[text=\"活动太火爆啦，晚点再来吧~\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1699081468,
+          "name": "弹窗广告-弹窗，请开启重要权限，以后再说 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261222",
+          "fastQuery": true,
+          "activityIds": [
+            "com.jd.lib.mylive.view.activity.VideoLiveRoomActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "LinearLayout > TextView[text=\"请开启重要权限\"] +n LinearLayout > @Button[text=\"以后再说\"][clickable=true][visibleToUser=true] + Button[text=\"去开启\"]"
               ]
             }
           ]
@@ -281274,7 +281297,6 @@
             {
               "key": 0,
               "anyMatches": [
-                "Image[text=\"mgrupload.d920b658d45a452b91a451b6f770ca1920260715\"] - Image[text=\"b7d049161c54463e9b531bc4f5a8606d20261116\"] <<n FrameLayout + FrameLayout >n Button[vid=\"actionbar_up_indicator\"]",
                 "View > View > TextView[text=\"人脸验证\"] +n View > View > CheckBox[checked=false][clickable=true][visibleToUser=true]",
                 "@LinearLayout[clickable=true][visibleToUser=true] > LinearLayout > LinearLayout > TextView[text=\"识别图中的二维码\"]",
                 "[text=\"识别图中的二维码\"]"
@@ -281283,7 +281305,26 @@
           ]
         },
         {
-          "key": 1026029999,
+          "key": 1297524568,
+          "name": "其他-话费券已抢完，X掉 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261222",
+          "fastQuery": true,
+          "activityIds": [
+            "com.tencent.mm.plugin.webview.ui.tools.MMWebViewUI"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "anyMatches": [
+                "Image[text=\"mgrupload.d920b658d45a452b91a451b6f770ca1920260715\"] - Image[text=\"b7d049161c54463e9b531bc4f5a8606d20261116\"] <<n FrameLayout + FrameLayout >n Button[vid=\"actionbar_up_indicator\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 804421806,
           "name": "其他-建行社保卡，勾选同意 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261016，添加 非建行社保卡活动",
@@ -281304,7 +281345,7 @@
           ]
         },
         {
-          "key": 1177101286,
+          "key": 2010529851,
           "name": "弹窗广告-弹窗，建行社保卡活动，好的 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261016",
@@ -281325,7 +281366,7 @@
           ]
         },
         {
-          "key": 2010529851,
+          "key": 112483480,
           "name": "其他-湖北邮政e权益，达标1万元，抽奖 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260918",
@@ -281345,7 +281386,7 @@
           ]
         },
         {
-          "key": 112483480,
+          "key": 1020559130,
           "name": "其他-湖北邮政e权益，连续达标有豪礼，抽奖 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260918，排除一万，绑卡交易满3天，绑卡交易满6天，绑卡交易满9天",
@@ -281368,7 +281409,7 @@
           ]
         },
         {
-          "key": 1020559130,
+          "key": 2006644466,
           "name": "其他-湖北邮政e权益，开始抽奖 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260918",
@@ -281392,7 +281433,7 @@
           ]
         },
         {
-          "key": 2006644466,
+          "key": 1544006036,
           "name": "弹窗广告-湖北邮政e权益，抽奖弹窗，确认 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260924，添加 绑定提示",
@@ -281413,7 +281454,7 @@
           ]
         },
         {
-          "key": 1544006036,
+          "key": 307145730,
           "name": "弹窗广告-湖北邮政e权益，抽奖弹窗，碎片，返回 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260831，",
@@ -281434,7 +281475,7 @@
           ]
         },
         {
-          "key": 307145730,
+          "key": 1821257379,
           "name": "弹窗广告-湖北邮政e权益，抽奖弹窗，立减金，返回 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260519，限18号打开，其余时间关闭",
@@ -281454,7 +281495,7 @@
           ]
         },
         {
-          "key": 1821257379,
+          "key": 542158376,
           "name": "弹窗广告-弹窗，华夏银行立减金领取 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261221，clickable=true，添加 闲鱼链接，右上角三点菜单",
@@ -281477,7 +281518,7 @@
           ]
         },
         {
-          "key": 542158376,
+          "key": 583426650,
           "name": "其他-碎片换好礼，25碎片换50立减券 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261018",
@@ -281496,7 +281537,7 @@
           ]
         },
         {
-          "key": 583426650,
+          "key": 1373800450,
           "name": "其他-碎片换好礼，50碎片换100立减券 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261018",
@@ -281515,7 +281556,7 @@
           ]
         },
         {
-          "key": 1373800450,
+          "key": 961041608,
           "name": "弹窗广告-弹窗，碎片兑换好礼，确定 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261119",
@@ -281528,25 +281569,6 @@
               "key": 0,
               "anyMatches": [
                 "View > View > TextView[text=\"取消\"] + @TextView[text=\"确定\"][clickable=true][visibleToUser=true] + TextView[text^=\"请及时兑换\" && text$=\"过期失效\"]"
-              ]
-            }
-          ]
-        },
-        {
-          "key": 961041608,
-          "name": "其他-需要获取你的地理位置，否， [azad4ever2nd/subscripti…]",
-          "enable": true,
-          "desc": "D，251231，先不启用避免误杀",
-          "fastQuery": true,
-          "activityIds": [
-            "com.tencent.mm.plugin.webview.stub.WebViewStubTempUI"
-          ],
-          "resetMatch": "match",
-          "rules": [
-            {
-              "key": 0,
-              "matches": [
-                "[text*=\"需要获取你的地理位置\"] <<n * + * [vid=\"mm_alert_cancel_btn\"][text=\"否\"]"
               ]
             }
           ]
@@ -282488,6 +282510,72 @@
           ]
         },
         {
+          "key": 59374657,
+          "name": "其他-请到广东过端午 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "260616",
+          "activityIds": [
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI0",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI00",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI01",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI02",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI03",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI04",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI1",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI2",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI3",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI4"
+          ],
+          "actionCd": 200,
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "View > Image[text=\"1NZmP5zb7wI\"] + @View[clickable=true] > Image[text=\"1LBYVwKptxS\"]",
+                "WebView[text=\"2026请到广东过大年\"] >n [text=\"1JkEZih3lfi\"] + * > [text=\"1JkIoUfneDu\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1806763902,
+          "name": "其他-广州，乐享品质旅游 ，共赴美好山河 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261010，排除 汉运动，提现券页面，五折演出券",
+          "activityIds": [
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI0",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI00",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI01",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI02",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI03",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI04",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI1",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI2",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI3",
+            "com.tencent.mm.plugin.appbrand.ui.AppBrandUI4"
+          ],
+          "actionCd": 100,
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "[text=\"80\"] <<n *[childCount=3] +2 *[visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "TextView[text*=\"提现券\" || text=\"提现服务费折扣卡\"]",
+                "View > TextView[text*=\"金秋消费券\"][visibleToUser=true]",
+                "View > TextView[text*=\"体育消费券\"][visibleToUser=true]",
+                "View > TextView[text*=\"场馆券\"][visibleToUser=true]",
+                "View > TextView[text*=\"运动地图\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
           "key": 1265718519,
           "name": "其他-粤工会，同意协议 [azad4ever2nd/subscripti…]",
           "enable": true,
@@ -283258,6 +283346,26 @@
               "key": 0,
               "matches": [
                 "TextView[text=\"放弃本次支付？\"] <<n LinearLayout + LinearLayout > LinearLayout > @Button[text=\"放弃支付\"][vid=\"mm_alert_cancel_btn\"][visibleToUser=true] + ImageView + Button[text=\"继续支付\"][vid=\"mm_alert_ok_btn\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 2040211514,
+          "name": "其他-需要获取你的地理位置，是 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "D，261222，先不启用避免误杀",
+          "fastQuery": true,
+          "activityIds": [
+            "com.tencent.mm.plugin.webview.stub.WebViewStubTempUI"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "anyMatches": [
+                "[text*=\"需要获取你的地理位置\"] <<n * + * [vid=\"mm_alert_ok_btn\"][text=\"是\"]",
+                "[text*=\"需要获取你的地理位置\"] <<n * + * [vid=\"mm_alert_cancel_btn\"][text=\"否\"]"
               ]
             }
           ]
