@@ -1,7 +1,7 @@
 {
   "id": 1543700535,
   "name": "My Personal GKD Feed",
-  "version": 14,
+  "version": 15,
   "updateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "categories": [
@@ -28330,6 +28330,25 @@
               ]
             }
           ]
+        },
+        {
+          "key": 1185361567,
+          "name": "弹窗广告-弹窗，阅读全部内容，已阅读并同意 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "fastQuery": true,
+          "activityIds": [
+            "cn.com.cmbc.newmbank.activity.WebViewActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "LinearLayout > TextView[text=\"请滑动至页面底部完整阅读全部内容\"][vid=\"btn_tips\"] + LinearLayout > TextView[text=\"不同意\"] + TextView[text=\"已阅读并同意\"][vid=\"btn_agree1\"][clickable=true][visibleToUser=true]"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -30068,6 +30087,80 @@
         },
         {
           "key": 1508642707,
+          "name": "其他-纪念秒币兑换，提交预约 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "activityIds": [
+            "cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity"
+          ],
+          "actionMaximum": 2,
+          "resetMatch": "match",
+          "forcedTime": 3000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "View > View > Button[text=\"提交预约\"][clickable=true][focusable=true][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "View > View > Button[text=\"确认预约\"][clickable=true][focusable=true][visibleToUser=true]",
+                "View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2] > View + View[desc=\"javascript:;\"]",
+                "View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2]",
+                "View > View >n View[desc=\"javascript:;\"]",
+                "View > View[text=\"系统提示 关闭 尚未到预约时间 确定\"] > View > View > Button[text=\"确定\"][clickable=true][focusable=true][visibleToUser=true]",
+                "View > View[text*=\"尚未到预约时间\"] >n Button[text=\"确定\"][clickable=true][focusable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 163782951,
+          "name": "其他-纪念秒币兑换，确认预约 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "activityIds": [
+            "cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity"
+          ],
+          "resetMatch": "match",
+          "forcedTime": 3000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "View > View > Button[text=\"确认预约\"][clickable=true][focusable=true][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2] > View + View[desc=\"javascript:;\"]",
+                "View > View[childCount=3] > View[childCount=3] + View[childCount=2] + View > View[childCount=2]",
+                "View > View >n View[desc=\"javascript:;\"]",
+                "View > View[text=\"系统提示 关闭 尚未到预约时间 确定\"] > View > View > Button[text=\"确定\"][clickable=true][focusable=true][visibleToUser=true]",
+                "View > View[text*=\"尚未到预约时间\"] >n Button[text=\"确定\"][clickable=true][focusable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 84417083,
+          "name": "弹窗广告-弹窗，未到预约时间，确定 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "activityIds": [
+            "cn.com.spdb.mobilebank.per.activity.web.stage.StageCommonWebActivity"
+          ],
+          "resetMatch": "match",
+          "forcedTime": 3000,
+          "rules": [
+            {
+              "key": 0,
+              "anyMatches": [
+                "View > View[text=\"系统提示 关闭 尚未到预约时间 确定\"] > View > View > Button[text=\"确定\"][clickable=true][focusable=true][visibleToUser=true]",
+                "View > View[text*=\"尚未到预约时间\"] >n Button[text=\"确定\"][clickable=true][focusable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1890683349,
           "name": "弹窗广告-弹窗，立减金领取成功，确定 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261202",
@@ -30086,7 +30179,7 @@
           ]
         },
         {
-          "key": 163782951,
+          "key": 1958160811,
           "name": "弹窗广告-弹窗，灵活+，X掉 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261113",
@@ -46416,6 +46509,45 @@
         },
         {
           "key": 1473498923,
+          "name": "其他-纪念秒币，预约 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "activityIds": [
+            "com.alipay.mobile.nebulacore.ui.H5Activity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "View > View > @Button[text=\"预约\"][clickable=true][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "View > View > @Button[text*=\"确定\"][clickable=true][visibleToUser=true] - View > View[text=\"当前预约火爆，请稍后再试\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 2120630169,
+          "name": "弹窗广告-弹窗，当前预约火爆，请稍后再试，确定 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "activityIds": [
+            "com.alipay.mobile.nebulacore.ui.H5Activity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "View > View > @Button[text*=\"确定\"][clickable=true][visibleToUser=true] - View > View[text=\"当前预约火爆，请稍后再试\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1904588071,
           "name": "通知提示-开启消息通知 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "260726",
@@ -69722,7 +69854,7 @@
           "key": 637895886,
           "name": "其他-生活缴费，勾选 我已阅读并同意 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261208，添加 我已阅读并同意协议",
+          "desc": "261223，添加 我已阅读并同意协议",
           "activityIds": [
             "com.bankcomm.module.biz.webcontainer.BCMHtml5Activity"
           ],
@@ -69735,7 +69867,8 @@
                 "Dialog > @Button[text=\"退出\"][clickable=true][visibleToUser=true] + TextView + TextView[text=\"撤销成功\"]",
                 "Dialog > TextView[text^=\"本人已阅读并知悉\"] + View > Button[text=\"不同意\"] + Button[text=\"已阅读并知悉\"][clickable=true][visibleToUser=true]",
                 "Dialog > Button[text=\"我已阅读并同意协议\"][clickable=true][visibleToUser=true]",
-                "WebView[text=\"缴费信息\"] > View > TextView[text=\"未勾选我已阅读并同意多选框\"][clickable=true][visibleToUser=true]"
+                "WebView[text=\"缴费信息\"] > View > TextView[text=\"未勾选我已阅读并同意多选框\"][clickable=true][visibleToUser=true]",
+                "View > View > @CheckBox[text=\"我已阅读\"][checked=false][visibleToUser=true][clickable=true] + TextView"
               ]
             }
           ]
@@ -75529,6 +75662,25 @@
               "key": 0,
               "matches": [
                 "[desc^=\"激活超时享服务\"] -2 @[clickable=true] < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid=\"package_dx_container\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1042894494,
+          "name": "弹窗广告-弹窗，添加小组件，X掉 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "fastQuery": true,
+          "activityIds": [
+            "com.cainiao.wireless.homepage.view.activity.HomePageActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "Button[text=\"去设置小组件\"] <<n RelativeLayout + FrameLayout[vid=\"close_layout\"][clickable=true][visibleToUser=true] > ImageView[vid=\"gg_dialog_base_close\"]"
               ]
             }
           ]
@@ -81731,7 +81883,7 @@
           "key": 1795265095,
           "name": "其他-领奖完成 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261207，添加 抽奖，弹窗，云朵领取成功",
+          "desc": "261223，添加 抽奖，弹窗，云朵领取成功",
           "activityIds": [
             "com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity"
           ],
@@ -81754,7 +81906,9 @@
                 "Dialog > TextView[text=\"恭喜你获得\"] +n @TextView[clickable=true][visibleToUser=true] - View > Button[text=\"去云朵中心\"]",
                 "Dialog > TextView[text=\"恭喜您答对啦!\"] +n TextView[text.length=0][clickable=true][visibleToUser=true]",
                 "Dialog > View > View >  TextView[text=\"哎呀~\"] +n Button[text=\"好的\"] + TextView[text.length=0][clickable=true][visibleToUser=true]",
-                "Dialog > View > View > TextView[text^=\"好可惜\" || text*=\"明日可继续抽奖\" || text*=\"云朵中心兑好礼\"] + Button[text=\"前往云朵中心\"] + TextView[clickable=true][visibleToUser=true]"
+                "Dialog > View > View > TextView[text^=\"好可惜\" || text*=\"明日可继续抽奖\" || text*=\"云朵中心兑好礼\"] + Button[text=\"前往云朵中心\"] + TextView[clickable=true][visibleToUser=true]",
+                "Dialog > View > View > TextView[text=\"开启自动备份且本月成功备份照片才可以兑换奖品哦~\"] + @TextView[text=\"前往备份\"][clickable=true][visibleToUser=true] + Image",
+                "Dialog > View > View > TextView[text=\"继续赚AI豆\"] + Image[text=\"wMHmBwYPo98SAAAAABJRU5ErkJggg==\"][clickable=true][visibleToUser=true]"
               ],
               "excludeMatches": [
                 "View > View > TextView[text=\"开启活动公告栏\"]"
@@ -81862,20 +82016,53 @@
         },
         {
           "key": 1393852029,
-          "name": "其他-新活动12点兑换，第1步，立即兑换 [azad4ever2nd/subscripti…]",
+          "name": "其他-新活动8/16/20/12点云朵兑换，第1步，立即兑换 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "260720",
+          "desc": "261223",
           "activityIds": [
             "com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity"
           ],
-          "actionCd": 0,
+          "actionCd": 500,
           "actionMaximum": 1,
           "resetMatch": "match",
           "rules": [
             {
               "key": 0,
-              "matches": [
-                "WebView[text=\"兑换奖品\"] > View > View > View > Button[clickable=true][visibleToUser=true][text=\"立即兑换\"]"
+              "anyMatches": [
+                "WebView[text=\"兑换奖品\"] > View > View > View > Button[text=\"立即兑换\"][clickable=true][visibleToUser=true]",
+                "WebView[text=\"兑换奖品\"] >n View > Button[text=\"立即兑换\"][clickable=true][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "Dialog > View > View > TextView[text=\"取消\"] + TextView[text=\"确认兑换\"][visibleToUser=true]",
+                "Dialog >n View > TextView[text=\"取消\"] + TextView[text=\"确认兑换\"][visibleToUser=true]",
+                "View > View  > TextView[text=\"安全验证\"][visibleToUser=true]",
+                "View > View  > TextView[text=\"拖动滑块完成拼图\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1780321480,
+          "name": "其他-新活动8/16/20/12点云朵兑换，第2步，确认兑换 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "activityIds": [
+            "com.chinamobile.mcloud.client.component.web.H5WebViewMainActivity"
+          ],
+          "actionCd": 500,
+          "actionMaximum": 2,
+          "resetMatch": "match",
+          "order": -10,
+          "rules": [
+            {
+              "key": 0,
+              "anyMatches": [
+                "Dialog > View > View > TextView[text=\"取消\"] + TextView[text=\"确认兑换\"][visibleToUser=true]",
+                "Dialog >n View > TextView[text=\"取消\"] + TextView[text=\"确认兑换\"][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "View > View  > TextView[text=\"安全验证\"][visibleToUser=true]",
+                "View > View  > TextView[text=\"拖动滑块完成拼图\"][visibleToUser=true]"
               ]
             }
           ]
@@ -82177,6 +82364,28 @@
               "key": 0,
               "matches": [
                 "LinearLayout > LinearLayout[vid=\"ll_create_new_folder\"] + TextView[text=\"确认\"][vid=\"btn_ok\"][clickable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 656171826,
+          "name": "弹窗广告-弹窗，推荐您开启流量自动备份哦，不允许 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "",
+          "fastQuery": true,
+          "activityIds": [
+            "com.mcloud.backup.ui.image.BackupImageVideoMainActivity1",
+            "com.mcloud.backup.ui.image.BackupImageVideoMainActivity2",
+            "com.mcloud.backup.ui.image.BackupImageVideoMainActivity3",
+            "com.mcloud.backup.ui.image.BackupImageVideoMainActivity4"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "LinearLayout > TextView[vid=\"tv_title\"][text=\"推荐您开启流量自动备份哦\"] +n LinearLayout > @TextView[vid=\"btn_cancel\"][text=\"不允许\"][clickable=true][visibleToUser=true] + TextView + TextView[text=\"允许\"][vid=\"btn_ok\"][clickable=true][visibleToUser=true]"
               ]
             }
           ]
@@ -123644,7 +123853,7 @@
           "key": 1587867856,
           "name": "功能类-会员签到 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261208",
+          "desc": "261223，添加碰友节签到",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
@@ -123660,7 +123869,8 @@
                 "View > @View[clickable=false][visibleToUser=true] > TextView[text=\"每日签到\"] + TextView[text=\"\"] + View >n TextView[text^=\"今日签到+\"]",
                 "View > @View[clickable=true][visibleToUser=true] > TextView[text=\"签到领积分\"] + TextView[text^=\"今日签到+\"]",
                 "View > @View[clickable=true][visibleToUser=true] > TextView[text=\"每日签到\"] +2 View >n TextView[text^=\"今日签到+\"]",
-                "@View[clickable=true][visibleToUser=true] > TextView[text=\"每日签到\"] + TextView + View >n TextView[text^=\"今日签到+\"]"
+                "@View[clickable=true][visibleToUser=true] > TextView[text=\"每日签到\"] + TextView + View >n TextView[text^=\"今日签到+\"]",
+                "View > View > View + @TextView[text=\"签到\"][clickable=true][visibleToUser=true] + TextView[text=\"领碰金币\"]"
               ]
             }
           ]
@@ -123736,7 +123946,7 @@
           "key": 821682972,
           "name": "弹窗广告-弹窗，有排除规则，关闭 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261206，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面",
+          "desc": "261223，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
@@ -123757,6 +123967,8 @@
                 "TextView[text=\"转入金额\"][visibleToUser=true]",
                 "Dialog >n View > Button[text=\"去完成\" || text*=\"领取\" || text=\"领奖励\"]",
                 "WebView[text=\"信用卡还款\"][visibleToUser=true]",
+                "FrameLayout > TextView[text=\"信用卡还款\"][visibleToUser=true]",
+                "TextView[text=\"信用卡还款\"][visibleToUser=true]",
                 "View > View > Button[text=\"关闭\"][clickable=true][visibleToUser=true] + TextView[text=\"选择转出到账账户\"][visibleToUser=true]"
               ]
             }
@@ -123793,7 +124005,7 @@
           "key": 2125371177,
           "name": "弹窗广告-弹窗，各种弹窗，关闭弹窗 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261222，fastQuery=false",
+          "desc": "261223，fastQuery=false",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
@@ -123804,6 +124016,7 @@
             {
               "key": 0,
               "anyMatches": [
+                "Dialog[text=\"支付补贴 今日有效\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"你有补贴即将过期\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"抽中1次AI砍价机会\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"恭喜获得大牌爆品\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
@@ -123821,6 +124034,7 @@
                 "View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + View >n TextView[text=\"再买一笔\"]",
                 "View > @Image[text=\"关闭弹窗\"][clickable=false][visibleToUser=true] + View > View > View > Image[text=\"original?hm_biz=mybank_fund\"]",
                 "View > View > @Image[text=\"关闭弹窗\"][clickable=true][visibleToUser=true] + View TextView[text=\"去买入\"]",
+                "View > View > TextView[text=\"恭喜获得任务奖励\"] +n ImageButton[desc=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"恭喜抽中AI免费体验\"] > Button[text=\"关闭\"][clickable=true][visibleToUser=true]",
                 "Dialog[text=\"恭喜获得隐藏福利\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] >  Button[text=\"去完成\"]",
                 "Dialog[text=\"恭喜抽中惊喜福利\"] > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View >n View[childCount=1] > Button[text=\"恭喜抽中惊喜福利\" || text*=\"去\"]",
@@ -124312,7 +124526,7 @@
           "key": 1233044027,
           "name": "其他-红包雨，我知道了，X掉 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "260703",
+          "desc": "261223",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main"
           ],
@@ -124323,8 +124537,11 @@
             {
               "key": 0,
               "anyMatches": [
+                "AlertDialog > @Button[desc=\"关闭\"][clickable=true][visibleToUser=true] - View > View > View  > View  > Button[text=\"开心收下\"]",
+                "AlertDialog > View > View > @Button[desc=\"关闭\"][clickable=true][visibleToUser=true] - View > Button[text=\"我知道了\"]",
                 "Dialog > View > View > @Button[text=\"关闭\"][clickable=true][visibleToUser=true] - View > Button[text=\"我知道了\"]",
-                "Button[clickable=true][text=\"我知道了\"] <n View + Button[clickable=true][visibleToUser=true][text=\"关闭\"]"
+                "Button[clickable=true][text=\"我知道了\"] <n View + Button[clickable=true][visibleToUser=true][text=\"关闭\"]",
+                "AlertDialog > @Button[desc=\"关闭\"][clickable=true][visibleToUser=true] - View >n Button[text=\"开心收下\"]"
               ]
             }
           ]
@@ -124369,6 +124586,7 @@
             {
               "key": 0,
               "anyMatches": [
+                "@Button[desc=\"狂点\" || desc=\"摇一摇\"][clickable=true][visibleToUser=true] < View - View > TextView[text=\"剩余时间\"] + View[text$=\"s\" && text!=\"0s\"] + TextView",
                 "@Button[text=\"摇一摇\" || text=\"狂点\"][clickable=true][visibleToUser=true] < View -n Button[text=\"关闭摇红包\"] + View > TextView[text=\"剩余时间\"] + View[text$=\"s\" && text!=\"0s\"] + TextView",
                 "Button[text=\"关闭摇红包\"] +n View > Button[text=\"摇一摇\" || text=\"狂点\"][clickable=true][visibleToUser=true]",
                 "Button[text=\"关闭摇红包\"] + View > TextView - View[text$=\"s\" && text!=\"0s\"] - TextView[text=\"剩余时间\"] < View  +n View > Button[text=\"摇一摇\" || text=\"狂点\"][clickable=true][visibleToUser=true]",
@@ -156104,6 +156322,25 @@
               "key": 0,
               "matches": [
                 "[vid=\"location_tip_title\"][text*=\"位置权限\"] <<5 * + [vid=\"button_layout\"] > [vid=\"cancel\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1017004926,
+          "name": "弹窗广告-弹窗，当前参与人数较多，请稍后重试。知道了 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261223",
+          "fastQuery": true,
+          "activityIds": [
+            "com.huawei.nfc.carrera.ui.bus.opencard.BindBusCardAddActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "TextView[text=\"当前参与人数较多，请稍后重试。\"] <<n ScrollView + LinearLayout > Button[text=\"知道了\"][vid=\"ok\"][clickable=true][visibleToUser=true]"
               ]
             }
           ]
@@ -283460,7 +283697,7 @@
           "key": 280217298,
           "name": "其他-粟上皇，立即领取 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261014",
+          "desc": "261223",
           "activityIds": [
             "com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI",
             "com.tencent.mm.plugin.appbrand.ui.AppBrandUI0",
@@ -283481,6 +283718,7 @@
             {
               "key": 0,
               "anyMatches": [
+                "View > View > Image + TextView[text=\"摇一摇 有优惠\"]",
                 "View > View > TextView[text*=\"武汉\" && text*=\"10元无门槛\"] + TextView + Button[text=\"立即领取 \"][clickable=true][visibleToUser=true]",
                 "View > View > TextView[text*=\"武汉\" && text*=\"10元无门槛\"] + View > View > Button[text=\"立即领取 \"][clickable=true][visibleToUser=true]"
               ]
