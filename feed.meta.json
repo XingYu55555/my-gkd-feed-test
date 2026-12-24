@@ -30,13 +30,13 @@
     "yxgooo/sample-app"
   ],
   "subscriptionId": 1543700535,
-  "version": 17,
-  "contentHash": "b95ceaba57de1beee67ef4cd592518897a4e332511ac66c8380817b7c25f078b",
-  "generatedAt": "2026-12-24T10:22:36.362Z",
+  "version": 18,
+  "contentHash": "9facfe528dacf9d1dddc42c3d0441a9ad31f5478a2625370090f45a629e7a454",
+  "generatedAt": "2026-12-24T20:40:13.512Z",
   "stats": {
     "appCount": 1240,
     "globalGroupCount": 20,
-    "ruleCount": 28838,
+    "ruleCount": 28862,
     "customRuleCount": 0,
     "upstreamCount": 20
   }
