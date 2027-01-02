@@ -9,7 +9,6 @@
   "versionUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "upstreams": [
     "664873568/gkd-subscription",
-    "aisouler/gkd-subscription",
     "angussleeping/gkd-subscription-watch",
     "azad4ever2nd/subscription",
     "bing-1991/shanmu-gkd-subscription",
@@ -17,11 +16,12 @@
     "dingcouqui/gkd_config",
     "dlbzm/gkd-merged-subscription",
     "emptylight370/gkd-subscription",
+    "foxxo1001/gkd-lite-rules",
     "gekkxxlloxo/gkd-subscription-aggregator",
     "joj-boop/gkd-rules",
     "k-s-d-m/gkd-subscription-public",
-    "ll8194/gkd-rules",
     "ltt2077/gkd-merged",
+    "qq610368720/gkd-subscription",
     "topaltman/gkd-subscription",
     "volcanosahrimp/gkd-rule",
     "xiake910/gdk-rules",
@@ -30,13 +30,13 @@
     "yxgooo/sample-app"
   ],
   "subscriptionId": 1543700535,
-  "version": 30,
-  "contentHash": "699c5a27d19c7fc7a34868e447a47c1338e474a9827a24ae933cb5b5ee83ad20",
-  "generatedAt": "2027-01-02T10:23:19.989Z",
+  "version": 31,
+  "contentHash": "bbf07469a669a641cb89cb8f99c61762ab2537719e5c48d8db630f9cd85979bb",
+  "generatedAt": "2027-01-02T20:00:43.029Z",
   "stats": {
     "appCount": 1344,
     "globalGroupCount": 20,
-    "ruleCount": 30843,
+    "ruleCount": 30912,
     "customRuleCount": 0,
     "upstreamCount": 20
   }
