@@ -1,7 +1,7 @@
 {
   "id": 1543700535,
   "name": "My Personal GKD Feed",
-  "version": 29,
+  "version": 30,
   "updateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/xingyu55555/my-gkd-feed-test/main/dist/gkd.version.json5",
   "categories": [
@@ -27568,6 +27568,27 @@
               "key": 0,
               "matches": [
                 "View > View > Image[text=\"lvTnRzn4UQ5+Voef1UFMVSIAIwAjAAMYARgBGAEYARgBGAEYARjACMAIwAjACMAIwAjAAEYARgBGAEYARgBGAAYwAjACMAIwAjBapv4FzmHxkuOPVpoAAAAASUVORK5CYII=\"][clickable=true][visibleToUser=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1186408809,
+          "name": "弹窗广告-弹窗，点击验证指纹 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "270102",
+          "fastQuery": true,
+          "activityIds": [
+            "cn.com.spdb.mobilebank.per.activity.MainActivity"
+          ],
+          "actionCd": 3000,
+          "actionMaximum": 2,
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "LinearLayout > RelativeLayout > Button[text=\"点击验证指纹\"][vid=\"btn_loginway_finger\"][visibleToUser=true]"
               ]
             }
           ]
@@ -95456,7 +95477,26 @@
           ]
         },
         {
-          "key": 670274623,
+          "key": 1211550837,
+          "name": "其他-勾选 我已阅读并同意 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "261230",
+          "fastQuery": true,
+          "activityIds": [
+            "com.cib.qdzg.ui.login.LoginActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "RelativeLayout > @CheckBox[checked=false][visibleToUser=true][clickable=true][vid=\"cb_register_agreement\"] + TextView[vid=\"tv_privacy_agreement\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 553159507,
           "name": "其他-用户隐私保护条款，我已阅读并同意 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261230",
@@ -95475,7 +95515,7 @@
           ]
         },
         {
-          "key": 1211550837,
+          "key": 390721280,
           "name": "弹窗广告-弹窗，广告，X掉 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261230",
@@ -95494,20 +95534,42 @@
           ]
         },
         {
-          "key": 202441000,
-          "name": "其他-勾选 我已阅读并同意 [azad4ever2nd/subscripti…]",
+          "key": 148402655,
+          "name": "弹窗广告-弹窗，提示修改密码，勾选不再提示 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261230",
+          "desc": "270102",
           "fastQuery": true,
           "activityIds": [
-            "com.cib.qdzg.ui.login.LoginActivity"
+            "com.cib.qdzg.ui.main.MainActivity"
           ],
           "resetMatch": "match",
           "rules": [
             {
               "key": 0,
               "matches": [
-                "RelativeLayout > CheckBox[checked=false][visibleToUser=true][clickable=true][vid=\"cb_register_agreement\"] + TextView[vid=\"tv_privacy_agreement\"]"
+                "RelativeLayout > TextView[vid=\"content\"] + LinearLayout > CheckBox[vid=\"cb_select\"][checked=false][visibleToUser=true][clickable=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1281071674,
+          "name": "弹窗广告-弹窗，勾选不再提示后，取消 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "270102",
+          "fastQuery": true,
+          "activityIds": [
+            "com.cib.qdzg.ui.main.MainActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "LinearLayout > TextView[text=\"取消\"] +(2,4) TextView[text=\"立即修改\"][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "RelativeLayout > TextView[vid=\"content\"] + LinearLayout > CheckBox[vid=\"cb_select\"][checked=false][visibleToUser=true][clickable=true]"
               ]
             }
           ]
@@ -136248,7 +136310,7 @@
           "key": 821682972,
           "name": "弹窗广告-弹窗，有排除规则，关闭 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261224，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面",
+          "desc": "270102，fastQuery=false，clickable=true，需要排除的放在这里，排除信用卡还款，排除活动页面",
           "activityIds": [
             "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity"
           ],
@@ -136266,6 +136328,7 @@
                 "View > View > Button[text=\"关闭\"][clickable=true][visibleToUser=true]"
               ],
               "excludeMatches": [
+                "View > TextView[text=\"立即转入\"]",
                 "View > View > Button[text=\"去还款\"][clickable=true][visibleToUser=true]",
                 "View > View > TextView[text=\"立即还\"][visibleToUser=true]",
                 "View > View > TextView[text=\"分期还\"][visibleToUser=true]",
@@ -267276,6 +267339,24 @@
         },
         {
           "key": 1487975902,
+          "name": "弹窗广告-弹窗，美团借钱，X掉 [azad4ever2nd/subscripti…]",
+          "enable": true,
+          "desc": "270102",
+          "activityIds": [
+            "com.sankuai.eh.framework.EHContainerActivity"
+          ],
+          "resetMatch": "match",
+          "rules": [
+            {
+              "key": 0,
+              "matches": [
+                "View > View > @TextView[text=\"\"][clickable=true][visibleToUser=true] +n View > TextView[text=\"点击申请\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1929454516,
           "name": "其他-美妙三八 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "D,260305",
@@ -267294,7 +267375,7 @@
           ]
         },
         {
-          "key": 1929454516,
+          "key": 1743455305,
           "name": "弹窗广告-弹窗，请打开GPS服务，暂不开启 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261012",
@@ -267313,7 +267394,7 @@
           ]
         },
         {
-          "key": 1743455305,
+          "key": 2081996611,
           "name": "更新提示-发现新版本，暂不升级 [azad4ever2nd/subscripti…]",
           "enable": true,
           "desc": "261229",
@@ -370320,9 +370401,9 @@
         },
         {
           "key": 911952984,
-          "name": "弹窗广告-关注推送弹窗 [azad4ever2nd/subscripti…]",
+          "name": "弹窗广告-弹窗，关注推送 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261119",
+          "desc": "270102",
           "fastQuery": true,
           "activityIds": [
             "com.xingin.xhs.index.v2.IndexActivityV2"
@@ -370362,7 +370443,7 @@
           "key": 118145411,
           "name": "弹窗广告-弹窗，去发布，X掉 [azad4ever2nd/subscripti…]",
           "enable": true,
-          "desc": "261230",
+          "desc": "270102",
           "fastQuery": true,
           "activityIds": [
             "com.xingin.xhs.index.v2.IndexActivityV2"
@@ -370371,7 +370452,8 @@
           "rules": [
             {
               "key": 0,
-              "matches": [
+              "anyMatches": [
+                "LinearLayout > @ImageView[vid=\"close\"][visibleToUser=true] + TextView[vid=\"title\"]",
                 "LinearLayout[vid=\"dialog\"] > @ImageView[vid=\"close\"][visibleToUser=true] +n TextView[text=\"去发布\"][vid=\"buttonText\"]"
               ]
             }
